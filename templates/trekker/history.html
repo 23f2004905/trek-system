@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trekking History</title>
+</head>
+
+<body>
+    <h1>My Trekking History</h1>
+    {% if bookings %}
+        <table border="1">
+            <tr>
+
+                <th>Trek Name</th>
+
+                <th>Location</th>
+
+                <th>Booking Date</th>
+
+                <th>Booking Status</th>
+
+                <th>Trek Status</th>
+
+                <th>Start Date</th>
+
+                <th>End Date</th>
+
+            </tr>
+            {% for booking in bookings %}
+                <tr>
+                    <td>
+                        {{ booking.trek.trek_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.trek.location }}
+                    </td>
+
+                    <td>
+                        {{ booking.booking_date }}
+                    </td>
+
+                    <td>
+                        {{ booking.booking_status }}
+                    </td>
+
+                    <td>
+                        {{ booking.trek.status }}
+                    </td>
+
+                    <td>
+                        {{ booking.trek.start_date }}
+                    </td>
+
+                    <td>
+                        {{ booking.trek.end_date }}
+                    </td>
+
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>
+            No trekking history available.
+        </p>
+    {% endif %}
+    <br>
+
+    <a href="{{ url_for('trekker_dashboard') }}">
+        Back to Dashboard
+    </a>
+</body>
+</html>

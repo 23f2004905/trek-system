@@ -687,17 +687,215 @@ def update_participant_booking(booking_id):
         )
     )
     
-
-
-
-    
 @app.route("/trekker/dashboard")
 @login_required
 @role_required("trekker")
 def trekker_dashboard():
+    user = User.query.get(session["user_id"])
+    available_treks = Trek.query.filter_by(
+        status="Open"
+    ).all()
+
+    booked_treks = Booking.query.filter_by(
+        user_id=user.id
+    ).all()
+
     return render_template(
-        "trekker/dashboard.html"
+        "trekker/dashboard.html",
+        user=user,
+        available_treks=available_treks,
+        booked_treks=booked_treks
     )
+    
+
+@app.route("/trekker/profile", methods=["GET", "POST"])
+@login_required
+@role_required("trekker")
+def trekker_profile():
+
+    user = User.query.get(session["user_id"])
+
+    if request.method == "POST":
+        user.name = request.form.get("name")
+        user.phone = request.form.get("phone")
+
+        db.session.commit()
+
+        session["name"] = user.name
+
+        flash("Profile updated successfully.")
+
+        return redirect(url_for("trekker_profile"))
+
+    return render_template(
+        "trekker/profile.html",
+        user=user
+    )
+    
+@app.route("/trekker/treks")
+@login_required
+@role_required("trekker")
+def browse_treks():
+
+    difficulty = request.args.get(
+        "difficulty",
+        ""
+    )
+
+    location = request.args.get(
+        "location",
+        ""
+    ).strip()
+
+    query = Trek.query.filter_by(
+        status="Open"
+    )
+
+    if difficulty:
+        query = query.filter_by(
+            difficulty=difficulty
+        )
+
+    if location:
+        query = query.filter(
+            Trek.location.ilike(
+                f"%{location}%"
+            )
+        )
+
+    treks = query.all()
+
+    return render_template(
+        "trekker/treks.html",
+        treks=treks,
+        difficulty=difficulty,
+        location=location
+    )
+    
+@app.route("/trekker/trek/<int:trek_id>")
+@login_required
+@role_required("trekker")
+def trekker_trek_details(trek_id):
+    trek = Trek.query.get_or_404(trek_id)
+    existing_booking = Booking.query.filter_by(
+        user_id=session["user_id"],
+        trek_id=trek.id
+    ).first()
+
+    return render_template(
+        "trekker/trek_details.html",
+        trek=trek,
+        existing_booking=existing_booking
+    )
+    
+@app.route("/trekker/trek/book/<int:trek_id>", methods=["POST"])
+@login_required
+@role_required("trekker")
+def book_trek(trek_id):
+    trek = Trek.query.get_or_404(trek_id)   
+    user_id = session["user_id"]
+    if trek.status != "Open":
+        flash("This trek is not open for booking.")
+        return redirect(
+            url_for("trekker_trek_details",trek_id=trek.id)
+        )
+
+    if trek.available_slots <= 0:
+        flash("No slots are available for this trek.")
+        return redirect(
+            url_for(
+                "trekker_trek_details",
+                trek_id=trek.id
+            )
+        )
+    # duplicate booking
+    existing_booking = Booking.query.filter_by(
+        user_id=user_id,
+        trek_id=trek.id
+    ).first()
+
+    if existing_booking:
+        flash("You have already booked this trek.")
+        return redirect(
+            url_for(
+                "trekker_trek_details",
+                trek_id=trek.id
+            )
+        )
+    
+    booking = Booking(
+        user_id=user_id,
+        trek_id=trek.id,
+        booking_status="Booked",
+        payment_status="Pending"
+    )
+
+    trek.available_slots -= 1
+
+    db.session.add(booking)
+
+    db.session.commit()
+
+    flash("Trek booked successfully.")
+
+    return redirect(url_for("my_bookings"))
+
+@app.route("/trekker/bookings")
+@login_required
+@role_required("trekker")
+def my_bookings():
+    bookings = Booking.query.filter_by(
+        user_id=session["user_id"]
+    ).order_by(
+        Booking.booking_date.desc()
+    ).all()
+
+    return render_template(
+        "trekker/bookings.html",
+        bookings=bookings
+    )
+    
+@app.route("/trekker/booking/cancel/<int:booking_id>",methods=["POST"])
+@login_required
+@role_required("trekker")
+def cancel_booking(booking_id):
+    booking = Booking.query.get_or_404(
+        booking_id
+    )
+    if booking.user_id != session["user_id"]:
+        flash("You cannot manage this booking.")
+        return redirect(url_for("my_bookings"))
+    
+    if booking.booking_status != "Booked":
+        flash("This booking cannot be cancelled.")
+        return redirect(url_for("my_bookings"))
+    
+    booking.booking_status = "Cancelled"
+
+    booking.trek.available_slots += 1
+
+    db.session.commit()
+
+    flash("Booking cancelled successfully.")
+
+    return redirect(url_for("my_bookings"))
+
+@app.route("/trekker/history")
+@login_required
+@role_required("trekker")
+def trekking_history():
+    bookings = Booking.query.filter_by(
+        user_id=session["user_id"]
+    ).order_by(
+        Booking.booking_date.desc()
+    ).all()
+
+    return render_template(
+        "trekker/history.html",
+        bookings=bookings
+    )
+
+    
     
 def create_database():
     with app.app_context():
