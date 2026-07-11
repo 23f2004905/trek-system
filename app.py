@@ -1,7 +1,8 @@
-from flask import Flask
+from flask import Flask, render_template, request, redirect, url_for, session, flash
 from flask_sqlalchemy import SQLAlchemy
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
+from functools import wraps
 import os
 
 app = Flask(__name__)
@@ -60,11 +61,150 @@ class Booking(db.Model):
     booking_date = db.Column(db.DateTime,default=datetime.utcnow)
     booking_status = db.Column(db.String(20),default="Booked")
     payment_status = db.Column(db.String(20),default="Pending")
+    
+def login_required(function):
+    @wraps(function)
+    def decorated_function(*args, **kwargs):
+
+        if "user_id" not in session:
+            flash("Please login first.")
+            return redirect(url_for("login"))
+
+        return function(*args, **kwargs)
+
+    return decorated_function
+
+def role_required(role):
+    def decorator(function):
+        @wraps(function)
+        def decorated_function(*args, **kwargs):
+            if "user_id" not in session:
+                return redirect(url_for("login"))
+
+            if session.get("role") != role:
+                flash("You are not authorized to access this page.")
+                return redirect(url_for("home"))
+
+            return function(*args, **kwargs)
+        return decorated_function
+    return decorator
 
 @app.route("/")
 def home():
-    return "Trekking Management Application"
+    return render_template("home.html")
 
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        name = request.form.get("name")
+        email = request.form.get("email")
+        password = request.form.get("password")
+        phone = request.form.get("phone")
+        role = request.form.get("role")
+        existing_user = User.query.filter_by(email=email).first()
+
+        if existing_user:
+            flash("Email already registered.")
+            return redirect(url_for("register"))
+
+        if role not in ["trekker", "staff"]:
+            flash("Invalid role selected.")
+            return redirect(url_for("register"))
+
+        new_user = User(
+            name=name,
+            email=email,
+            password=generate_password_hash(password),
+            phone=phone,
+            role=role,
+            status="active"
+        )
+
+        db.session.add(new_user)
+        db.session.commit()
+
+        if role == "staff":
+            staff_profile = StaffProfile(
+                user_id=new_user.id,
+                approval_status="pending"
+            )
+
+            db.session.add(staff_profile)
+            db.session.commit()
+
+        flash("Registration successful. Please login.")
+        return redirect(url_for("login"))
+    return render_template("auth/register.html")
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form.get("email")
+        password = request.form.get("password")
+        user = User.query.filter_by(email=email).first()
+
+        if user is None:
+            flash("Invalid email or password.")
+            return redirect(url_for("login"))
+
+        if not check_password_hash(user.password, password):
+            flash("Invalid email or password.")
+            return redirect(url_for("login"))
+
+        if user.status != "active":
+            flash("Your account has been deactivated.")
+            return redirect(url_for("login"))
+
+        if user.role == "staff":
+            if user.staff_profile.approval_status != "approved":
+                flash("Your staff account is waiting for Admin approval.")
+                return redirect(url_for("login"))
+
+        session["user_id"] = user.id
+        session["name"] = user.name
+        session["role"] = user.role
+
+        if user.role == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        elif user.role == "staff":
+            return redirect(url_for("staff_dashboard"))
+
+        else:
+            return redirect(url_for("trekker_dashboard"))
+
+    return render_template("auth/login.html")
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash("Logged out successfully.")
+    return redirect(url_for("login"))
+
+@app.route("/admin/dashboard")
+@login_required
+@role_required("admin")
+def admin_dashboard():
+    return render_template(
+        "admin/dashboard.html"
+    )
+    
+@app.route("/staff/dashboard")
+@login_required
+@role_required("staff")
+def staff_dashboard():
+    return render_template(
+        "staff/dashboard.html"
+    )
+    
+@app.route("/trekker/dashboard")
+@login_required
+@role_required("trekker")
+def trekker_dashboard():
+    return render_template(
+        "trekker/dashboard.html"
+    )
+    
 def create_database():
     with app.app_context():
         db.create_all()
