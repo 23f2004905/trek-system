@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Update Trek</title>
+</head>
+
+<body>
+    <h1>Update Trek</h1>
+    <h2>{{ trek.trek_name }}</h2>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <p>{{ message }}</p>
+
+    {% endfor %}
+
+    {% endif %}
+
+    {% endwith %}
+
+
+    <form method="POST">
+        <label>Available Slots</label>
+        <input type="number" name="available_slots" min="0" value="{{ trek.available_slots }}" required>
+        <br><br>
+        <label>Trek Status</label>
+        <select name="status" required>
+            <option value="Open" {% if trek.status=="Open" %}selected{% endif %}>
+                Open
+            </option>
+            <optionvalue="Closed" {% if trek.status=="Closed" %}selected{% endif %}>
+                Closed
+                </optionvalue=>
+                <option value="Ongoing" {% if trek.status=="Ongoing" %}selected{% endif %}>
+                    Ongoing
+                </option>
+                <option value="Completed" {% if trek.status=="Completed" %}selected{% endif %}>
+                    Completed
+                </option>
+        </select>
+        <br><br>
+        <button type="submit">
+            Update Trek
+        </button>
+    </form>
+    <br>
+    <a href="{{ url_for('staff_dashboard') }}">
+        Back to Dashboard
+    </a>
+</body>
+
+</html>

@@ -500,9 +500,196 @@ def admin_bookings():
 @login_required
 @role_required("staff")
 def staff_dashboard():
+    user = User.query.get(session["user_id"])
+    staff_profile = user.staff_profile
+    assigned_treks = Trek.query.filter_by(
+        assigned_staff_id=staff_profile.id
+    ).all()
+    trek_data = []
+
+    for trek in assigned_treks:
+        registered_count = Booking.query.filter(
+            Booking.trek_id == trek.id, Booking.booking_status != "Cancelled").count()
+
+        trek_data.append({
+            "trek": trek,"registered_count": registered_count})
+    
     return render_template(
-        "staff/dashboard.html"
+        "staff/dashboard.html", user = user, trek_data=trek_data)
+    
+
+@app.route("/staff/profile", methods=["GET", "POST"])
+@login_required
+@role_required("staff")
+def staff_profile():
+
+    user = User.query.get(session["user_id"])
+    profile = user.staff_profile
+    if request.method == "POST":
+        user.name = request.form.get("name")
+        user.phone = request.form.get("phone")
+
+        profile.experience = int(
+            request.form.get("experience", 0)
+        )
+        profile.emergency_contact = request.form.get(
+            "emergency_contact"
+        )
+
+        db.session.commit()
+
+        session["name"] = user.name
+
+        flash("Profile updated successfully.")
+
+        return redirect(url_for("staff_profile"))
+
+    return render_template(
+        "staff/profile.html",
+        user=user,
+        profile=profile
     )
+    
+
+@app.route("/staff/trek/<int:trek_id>")
+@login_required
+@role_required("staff")
+def staff_trek_details(trek_id):
+    user = User.query.get(session["user_id"])
+    staff_profile = user.staff_profile
+    trek = Trek.query.get_or_404(trek_id)
+
+    if trek.assigned_staff_id != staff_profile.id:
+        flash("You are not assigned to this trek.")
+        return redirect(url_for("staff_dashboard"))
+
+    participant_count = Booking.query.filter(
+        Booking.trek_id == trek.id,
+        Booking.booking_status != "Cancelled"
+    ).count()
+
+    return render_template(
+        "staff/trek_details.html",
+        trek=trek,
+        participant_count=participant_count
+    )
+    
+
+@app.route("/staff/trek/update/<int:trek_id>",methods=["GET", "POST"])
+@login_required
+@role_required("staff")
+def staff_update_trek(trek_id):
+    user = User.query.get(session["user_id"])
+    staff_profile = user.staff_profile
+    trek = Trek.query.get_or_404(trek_id)
+
+    if trek.assigned_staff_id != staff_profile.id:
+        flash("You cannot manage this trek.")
+        return redirect(url_for("staff_dashboard"))
+
+    if request.method == "POST":
+        available_slots = request.form.get("available_slots")
+        status = request.form.get("status")
+        allowed_status = [
+            "Open", "Closed", "Ongoing", "Completed"]
+
+        if status not in allowed_status:
+            flash("Invalid trek status.")
+            return redirect(
+                url_for("staff_update_trek", trek_id=trek.id)
+            )
+
+        trek.available_slots = int(available_slots)
+
+        trek.status = status
+
+        if status == "Completed":
+
+            bookings = Booking.query.filter_by(
+                trek_id=trek.id
+            ).all()
+
+            for booking in bookings:
+                if booking.booking_status == "Booked":
+                    booking.booking_status = "Completed"
+
+        db.session.commit()
+
+        flash("Trek updated successfully.")
+
+        return redirect(url_for("staff_dashboard"))
+
+    return render_template(
+        "staff/update_trek.html",
+        trek=trek
+    )
+
+
+@app.route("/staff/trek/<int:trek_id>/participants")
+@login_required
+@role_required("staff")
+def trek_participants(trek_id):
+
+    user = User.query.get(session["user_id"])
+    staff_profile = user.staff_profile
+    trek = Trek.query.get_or_404(trek_id)
+
+    if trek.assigned_staff_id != staff_profile.id:
+        flash("You cannot view participants of this trek.")
+        return redirect(url_for("staff_dashboard"))
+
+    bookings = Booking.query.filter_by(
+        trek_id=trek.id
+    ).all()
+
+    return render_template(
+        "staff/participants.html",
+        trek=trek,
+        bookings=bookings
+    )
+
+
+@app.route("/staff/booking/update/<int:booking_id>", methods=["POST"])
+@login_required
+@role_required("staff")
+def update_participant_booking(booking_id):
+    user = User.query.get(session["user_id"])   
+    staff_profile = user.staff_profile
+    booking = Booking.query.get_or_404(booking_id)
+
+    if booking.trek.assigned_staff_id != staff_profile.id:
+        flash("You cannot manage this booking.")
+        return redirect(url_for("staff_dashboard"))
+
+    booking_status = request.form.get("booking_status")
+
+    allowed_status = ["Booked", "Cancelled", "Completed"]
+
+    if booking_status not in allowed_status:
+        flash("Invalid booking status.")
+        return redirect(
+            url_for(
+                "trek_participants",
+                trek_id=booking.trek_id
+            )
+        )
+
+    booking.booking_status = booking_status
+
+    db.session.commit()
+
+    flash("Participant booking status updated.")
+
+    return redirect(
+        url_for(
+            "trek_participants",
+            trek_id=booking.trek_id
+        )
+    )
+    
+
+
+
     
 @app.route("/trekker/dashboard")
 @login_required

@@ -9,12 +9,112 @@
 <body>
 
     <h1>Trek Staff Dashboard</h1>
-    <h2>Welcome {{ session['name'] }}</h2>
-    <p>Your staff account has been approved.</p>
+    <h2>Welcome {{ user.name }}</h2>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <a href="{{ url_for('staff_profile') }}">
+        Update Profile
+    </a>
+    <br><br>
+
     <a href="{{ url_for('logout') }}">
         Logout
     </a>
 
+    <hr>
+    <h2>My Assigned Treks</h2>
+
+    {% if trek_data %}
+    <table border="1">
+        <tr>
+            <th>Trek ID</th>
+
+            <th>Trek Name</th>
+
+            <th>Location</th>
+
+            <th>Difficulty</th>
+
+            <th>Available Slots</th>
+
+            <th>Registered Trekkers</th>
+
+            <th>Status</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+
+        {% for item in trek_data %}
+        <tr>
+            <td>
+                {{ item.trek.id }}
+            </td>
+
+            <td>
+                {{ item.trek.trek_name }}
+            </td>
+
+            <td>
+                {{ item.trek.location }}
+            </td>
+
+            <td>
+                {{ item.trek.difficulty }}
+            </td>
+
+            <td>
+                {{ item.trek.available_slots }}
+            </td>
+
+            <td>
+                {{ item.registered_count }}
+            </td>
+
+            <td>
+                {{ item.trek.status }}
+            </td>
+
+            <td>
+
+                <a href="{{ url_for('staff_trek_details', trek_id=item.trek.id) }}">
+                    View
+                </a>
+
+                <br>
+
+                <a href="{{ url_for('staff_update_trek', trek_id=item.trek.id) }}">
+                    Update Trek
+                </a>
+
+                <br>
+
+                <a href="{{ url_for('trek_participants', trek_id=item.trek.id) }}">
+                    Participants
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    {% else %}
+    <p>
+        No treks are assigned to you.
+    </p>
+    {% endif %}
 </body>
 
 </html>

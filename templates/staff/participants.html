@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trek Participants</title>
+</head>
+
+<body>
+    <h1>Trek Participants</h1>
+    <h2>{{ trek.trek_name }}</h2>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <p>{{ message }}</p>
+
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% if bookings %}
+    <table border="1">
+        <tr>
+            <th>Booking ID</th>
+
+            <th>User ID</th>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Phone</th>
+
+            <th>Booking Date</th>
+
+            <th>Status</th>
+
+            <th>Manage</th>
+
+        </tr>
+
+        {% for booking in bookings %}
+        <tr>
+            <td>
+                {{ booking.id }}
+            </td>
+            <td>
+                {{ booking.user.id }}
+            </td>
+            <td>
+                {{ booking.user.name }}
+            </td>
+            <td>
+                {{ booking.user.email }}
+            </td>
+            <td>
+                {{ booking.user.phone }}
+            </td>
+            <td>
+                {{ booking.booking_date }}
+            </td>
+            <td>
+                {{ booking.booking_status }}
+            </td>
+            <td>
+                <form method="POST" action="{{ url_for('update_participant_booking', booking_id=booking.id) }}">
+                    <select name="booking_status">
+                        <option value="Booked" {% if booking.booking_status=="Booked" %}selected{% endif %}>
+                            Booked
+                        </option>
+
+                        <option value="Cancelled" {% if booking.booking_status=="Cancelled" %}selected{% endif %}>
+                            Cancelled
+                        </option>
+                        <option value="Completed" {% if booking.booking_status=="Completed" %}selected{% endif %}>
+                            Completed
+                        </option>
+                    </select>
+                    <button type="submit">
+                        Update
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>
+        No trekkers are registered for this trek.
+    </p>
+    {% endif %}
+    <br>
+    <a href="{{ url_for('staff_dashboard') }}">
+        Back to Dashboard
+    </a>
+</body>
+
+</html>
