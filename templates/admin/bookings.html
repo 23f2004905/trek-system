@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Records</title>
+</head>
+
+<body>
+
+    <h1>Booking and Trekking History</h1>
+
+    <table border="1">
+
+        <tr>
+            <th>Booking ID</th>
+            <th>User</th>
+            <th>Trek</th>
+            <th>Booking Date</th>
+            <th>Booking Status</th>
+            <th>Payment Status</th>
+            <th>Trek Status</th>
+        </tr>
+
+        {% for booking in bookings %}
+
+            <tr>
+
+                <td>{{ booking.id }}</td>
+
+                <td>{{ booking.user.name }}</td>
+
+                <td>{{ booking.trek.trek_name }}</td>
+
+                <td>{{ booking.booking_date }}</td>
+
+                <td>{{ booking.booking_status }}</td>
+
+                <td>{{ booking.payment_status }}</td>
+
+                <td>{{ booking.trek.status }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</body>
+
+</html>

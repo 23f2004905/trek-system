@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Trek</title>
+</head>
+
+<body>
+
+    <h1>Add New Trek</h1>
+
+    <form method="POST">
+
+        <label>Trek Name</label>
+
+        <input type="text" name="trek_name" required>
+
+        <br><br>
+
+        <label>Location</label>
+
+        <input type="text" name="location" required>
+
+        <br><br>
+
+        <label>Difficulty</label>
+
+        <select name="difficulty" required>
+
+            <option value="Easy">Easy</option>
+
+            <option value="Moderate">Moderate</option>
+
+            <option value="Hard">Hard</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Duration in Days</label>
+
+        <input
+            type="number"
+            name="duration"
+            min="1"
+            required
+        >
+
+        <br><br>
+
+        <label>Available Slots</label>
+
+        <input
+            type="number"
+            name="available_slots"
+            min="0"
+            required
+        >
+
+        <br><br>
+
+        <label>Status</label>
+
+        <select name="status">
+
+            <option value="Pending">Pending</option>
+
+            <option value="Approved">Approved</option>
+
+            <option value="Open">Open</option>
+
+            <option value="Closed">Closed</option>
+
+            <option value="Completed">Completed</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Start Date</label>
+
+        <input type="date" name="start_date">
+
+        <br><br>
+
+        <label>End Date</label>
+
+        <input type="date" name="end_date">
+
+        <br><br>
+
+        <label>Description</label>
+
+        <textarea name="description"></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Add Trek
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('manage_treks') }}">
+        Back
+    </a>
+
+</body>
+
+</html>
