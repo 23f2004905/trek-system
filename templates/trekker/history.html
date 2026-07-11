@@ -8,6 +8,22 @@
 
 <body>
     <h1>My Trekking History</h1>
+    <h3>
+        Active Bookings:
+        {{ booked_count }}
+    </h3>
+    
+    <h3>
+        Completed Treks:
+        {{ completed_count }}
+    </h3>
+    
+    <h3>
+        Cancelled Bookings:
+        {{ cancelled_count }}
+    </h3>
+
+    <hr>
     {% if bookings %}
         <table border="1">
             <tr>

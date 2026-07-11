@@ -489,11 +489,20 @@ def assign_staff(trek_id):
 @login_required
 @role_required("admin")
 def admin_bookings():
-    bookings = Booking.query.order_by(
+    status = request.args.get("status", "")
+    query = Booking.query
+    if status:
+        query = query.filter_by(booking_status=status)
+    
+    bookings = query.order_by(
         Booking.booking_date.desc()
     ).all()
 
-    return render_template("admin/bookings.html", bookings=bookings)
+    return render_template(
+        "admin/bookings.html",
+        bookings=bookings,
+        status=status
+    )
 
     
 @app.route("/staff/dashboard")
@@ -589,35 +598,38 @@ def staff_update_trek(trek_id):
 
     if request.method == "POST":
         available_slots = request.form.get("available_slots")
-        status = request.form.get("status")
-        allowed_status = [
-            "Open", "Closed", "Ongoing", "Completed"]
+    status = request.form.get("status")
+    allowed_status = ["Open","Closed","Completed"]
 
-        if status not in allowed_status:
-            flash("Invalid trek status.")
-            return redirect(
-                url_for("staff_update_trek", trek_id=trek.id)
-            )
-
-        trek.available_slots = int(available_slots)
-
-        trek.status = status
-
-        if status == "Completed":
-
-            bookings = Booking.query.filter_by(
+    if status not in allowed_status:
+        flash("Invalid trek status.")
+        return redirect(
+            url_for(
+                "staff_update_trek",
                 trek_id=trek.id
-            ).all()
+            )
+        )
 
-            for booking in bookings:
-                if booking.booking_status == "Booked":
-                    booking.booking_status = "Completed"
+    trek.available_slots = int(available_slots)
 
-        db.session.commit()
+    trek.status = status
 
-        flash("Trek updated successfully.")
+    if status == "Completed":
+        bookings = Booking.query.filter_by(
+            trek_id=trek.id
+        ).all()
 
-        return redirect(url_for("staff_dashboard"))
+        for booking in bookings:
+            if booking.booking_status == "Booked":
+                booking.booking_status = "Completed"
+    
+    db.session.commit()
+
+    flash("Trek updated successfully.")
+
+    return redirect(
+        url_for("staff_dashboard")
+    )
 
     return render_template(
         "staff/update_trek.html",
@@ -855,21 +867,20 @@ def my_bookings():
         bookings=bookings
     )
     
-@app.route("/trekker/booking/cancel/<int:booking_id>",methods=["POST"])
+@app.route("/trekker/booking/cancel/<int:booking_id>", methods=["POST"])
 @login_required
 @role_required("trekker")
 def cancel_booking(booking_id):
-    booking = Booking.query.get_or_404(
-        booking_id
-    )
+    booking = Booking.query.get_or_404(booking_id)
+
     if booking.user_id != session["user_id"]:
         flash("You cannot manage this booking.")
         return redirect(url_for("my_bookings"))
-    
+
     if booking.booking_status != "Booked":
-        flash("This booking cannot be cancelled.")
+        flash("This booking cannot be cancelled.")  
         return redirect(url_for("my_bookings"))
-    
+
     booking.booking_status = "Cancelled"
 
     booking.trek.available_slots += 1
@@ -884,15 +895,34 @@ def cancel_booking(booking_id):
 @login_required
 @role_required("trekker")
 def trekking_history():
+
     bookings = Booking.query.filter_by(
         user_id=session["user_id"]
     ).order_by(
         Booking.booking_date.desc()
     ).all()
 
+    completed_count = Booking.query.filter_by(
+        user_id=session["user_id"],
+        booking_status="Completed"
+    ).count()
+
+    cancelled_count = Booking.query.filter_by(
+        user_id=session["user_id"],
+        booking_status="Cancelled"
+    ).count()
+
+    booked_count = Booking.query.filter_by(
+        user_id=session["user_id"],
+        booking_status="Booked"
+    ).count()
+
     return render_template(
         "trekker/history.html",
-        bookings=bookings
+        bookings=bookings,
+        completed_count=completed_count,
+        cancelled_count=cancelled_count,
+        booked_count=booked_count
     )
 
     

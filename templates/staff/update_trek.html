@@ -32,15 +32,13 @@
             <option value="Open" {% if trek.status=="Open" %}selected{% endif %}>
                 Open
             </option>
-            <optionvalue="Closed" {% if trek.status=="Closed" %}selected{% endif %}>
+            <option value="Closed" {% if trek.status=="Closed" %}selected{% endif %}>
                 Closed
-                </optionvalue=>
-                <option value="Ongoing" {% if trek.status=="Ongoing" %}selected{% endif %}>
-                    Ongoing
-                </option>
-                <option value="Completed" {% if trek.status=="Completed" %}selected{% endif %}>
-                    Completed
-                </option>
+            </option>
+                
+            <option value="Completed" {% if trek.status=="Completed" %}selected{% endif %}>
+                Completed
+            </option>
         </select>
         <br><br>
         <button type="submit">
