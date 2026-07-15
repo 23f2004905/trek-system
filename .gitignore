@@ -1,0 +1,89 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+
+# Flask Files
+instance/
+.flaskenv
+
+
+# Environment Variables
+.env
+.env.*
+
+
+
+# SQLite Database
+*.db
+*.sqlite
+*.sqlite3
+
+
+
+# VS Code
+.vscode/
+
+
+
+# PyCharm
+.idea/
+
+
+# Operating System Files
+
+.DS_Store
+Thumbs.db
+
+
+# Log Files
+
+*.log
+
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+
+# Python Build Files
+build/
+dist/
+*.egg-info/
+
+
+
+# Testing Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook Cache
+.ipynb_checkpoints/
+
+
+# Archive Files
+
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+
+*.pdf
+*.pptx
+*.docx
+
+*.cache
