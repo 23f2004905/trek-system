@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}
+Manage Trek Staff - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 dashboard-sidebar">
+                <div class="sidebar-heading">
+                    <p>ADMIN PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+                    <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link">
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('manage_treks') }}" class="sidebar-link">
+                        <i class="bi bi-map"></i>
+                        Manage Treks
+                    </a>
+
+                    <a href="{{ url_for('manage_users') }}" class="sidebar-link">
+                        <i class="bi bi-people"></i>
+                        Users
+                    </a>
+
+                    <a href="{{ url_for('manage_staff') }}" class="sidebar-link active">
+                        <i class="bi bi-person-badge"></i>
+                        Trek Staff
+                    </a>
+
+                    <a href="{{ url_for('admin_bookings') }}" class="sidebar-link">
+                        <i class="bi bi-journal-check"></i>
+                        Bookings
+                    </a>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <a href="{{ url_for('logout') }}" class="sidebar-link">
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-10 dashboard-content">
+                <div class="dashboard-header">
+                    <div>
+                        <p class="dashboard-small-title">
+                            STAFF MANAGEMENT
+                        </p>
+
+                        <h2>
+                            Manage Trek Staff
+                        </h2>
+
+                        <p>
+                            Review, approve and manage registered trek staff.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="staff-summary-card">
+                            <div class="staff-summary-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Staff</p>
+
+                                <h3>
+                                    {{ total_staff }}
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="staff-summary-card">
+                            <div class="staff-summary-icon">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+
+                            <div>
+                                <p>Approved</p>
+
+                                <h3>
+                                    {{ approved_staff }}
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="staff-summary-card">
+                            <div class="staff-summary-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+
+                            <div>
+                                <p>Pending Approval</p>
+
+                                <h3>
+                                    {{ pending_staff }}
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="staff-summary-card">
+                            <div class="staff-summary-icon">
+                                <i class="bi bi-person-x"></i>
+                            </div>
+
+                            <div>
+                                <p>Blacklisted</p>
+
+                                <h3>
+                                    {{ blacklisted_staff }}
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trek-toolbar">
+                    <form method="GET" class="trek-search-form">
+                        <div class="trek-search-box">
+                            <i class="bi bi-search"></i>
+
+                            <input type="text" name="search" placeholder="Search staff by name or ID"
+                                value="{{ search }}">
+                        </div>
+
+                        <button type="submit" class="btn search-button">
+                            Search
+                        </button>
+                    </form>
+                </div>
+
+                <div class="admin-table-box">
+                    <div class="admin-table-heading">
+                        <div>
+                            <h4>
+                                Trek Staff Records
+                            </h4>
+
+                            <p>
+                                Registered trek staff accounts in Trailscape
+                            </p>
+                        </div>
+
+                        <span class="record-count">
+                            {{ staff_members|length }} Records
+                        </span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table admin-main-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Staff Member</th>
+                                    <th>Experience</th>
+                                    <th>Approval</th>
+                                    <th>Account Status</th>
+                                    <th>Assigned Treks</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for staff in staff_members %}
+
+                                <tr>
+                                    <td>
+                                        #{{ loop.index }}
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ staff.name }}
+                                        </strong>
+
+                                        <br>
+
+                                        <small class="text-muted">
+                                            {{ staff.email }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        {% if staff.staff_profile %}
+
+                                        {{ staff.staff_profile.experience }} Years
+
+                                        {% else %}
+
+                                        -
+
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if staff.staff_profile and staff.staff_profile.approval_status == "approved"
+                                        %}
+
+                                        <span class="staff-status approved">
+                                            Approved
+                                        </span>
+
+                                        {% else %}
+
+                                        <span class="staff-status pending">
+                                            Pending
+                                        </span>
+
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if staff.status == "active" %}
+
+                                        <span class="staff-status active">
+                                            Active
+                                        </span>
+
+                                        {% else %}
+
+                                        <span class="staff-status blacklisted">
+                                            Blacklisted
+                                        </span>
+
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if staff.assigned_treks %}
+
+                                        <span class="assigned-count"
+                                            title="This staff member is assigned to active treks.">
+                                            {{ staff.assigned_treks|length }} Trek(s)
+                                        </span>
+
+                                        {% else %}
+
+                                        <span class="not-assigned">
+                                            Not Assigned
+                                        </span>
+
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <div class="table-actions">
+                                            {% if staff.staff_profile and staff.staff_profile.approval_status ==
+                                            "pending" %}
+
+                                            <form method="POST"
+                                                action="{{ url_for('approve_staff', staff_id=staff.id) }}">
+                                                <button type="submit" class="action-button approve-action"
+                                                    title="Approve Staff">
+                                                    <i class="bi bi-check-lg"></i>
+                                                </button>
+                                            </form>
+
+                                            {% endif %}
+
+                                            {% if staff.status == "active" %}
+
+                                            <form method="POST"
+                                                action="{{ url_for('blacklist_staff', staff_id=staff.id) }}">
+                                                <button type="submit" class="action-button blacklist-action"
+                                                    title="Blacklist Staff"
+                                                    onclick="return confirm('Blacklist this staff member?')">
+                                                    <i class="bi bi-person-x"></i>
+                                                </button>
+                                            </form>
+
+                                            {% else %}
+
+                                            <form method="POST"
+                                                action="{{ url_for('activate_staff', staff_id=staff.id) }}">
+                                                <button type="submit" class="action-button activate-action"
+                                                    title="Activate Staff">
+                                                    <i class="bi bi-person-check"></i>
+                                                </button>
+                                            </form>
+
+                                            {% endif %}
+
+                                            {% if not staff.assigned_treks %}
+
+                                            <form method="POST"
+                                                action="{{ url_for('delete_staff', staff_id=staff.id) }}">
+                                                <button type="submit" class="action-button delete-action"
+                                                    title="Remove Staff"
+                                                    onclick="return confirm('Remove this staff member?')">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                {% else %}
+
+                                <tr>
+                                    <td colspan="7" class="text-center no-data">
+                                        <div class="empty-staff-state">
+                                            <i class="bi bi-person-badge"></i>
+
+                                            <h5>
+                                                No trek staff found
+                                            </h5>
+
+                                            <p>
+                                                Registered trek staff accounts will appear here.
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

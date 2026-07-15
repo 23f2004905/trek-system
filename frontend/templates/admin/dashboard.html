@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Dashboard - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <div class="col-lg-2 dashboard-sidebar">
+
+                <div class="sidebar-heading">
+                    <p>ADMIN PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link active">
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('manage_treks') }}" class="sidebar-link">
+                        <i class="bi bi-map"></i>
+                        Manage Treks
+                    </a>
+
+                    <a href="{{ url_for('manage_users') }}" class="sidebar-link">
+                        <i class="bi bi-people"></i>
+                        Users
+                    </a>
+
+                    <a href="{{ url_for('manage_staff') }}" class="sidebar-link">
+                        <i class="bi bi-person-badge"></i>
+                        Trek Staff
+                    </a>
+
+                    <a href="{{ url_for('admin_bookings') }}" class="sidebar-link">
+                        <i class="bi bi-journal-check"></i>
+                        Bookings
+                    </a>
+
+                </div>
+
+                <div class="sidebar-bottom">
+
+                    <a href="{{ url_for('logout') }}" class="sidebar-link">
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-10 dashboard-content">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="dashboard-small-title">
+                            ADMIN DASHBOARD
+                        </p>
+
+                        <h2>
+                            Welcome, {{ session.get("name") }}
+                        </h2>
+
+                        <p>
+                            Here is an overview of Trailscape.
+                        </p>
+
+                    </div>
+
+                    <a href="{{ url_for('add_trek') }}" class="btn add-trek-button">
+                        <i class="bi bi-plus-lg"></i>
+                        Add New Trek
+                    </a>
+
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="row g-3 dashboard-stats">
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="dashboard-card-icon">
+                                <i class="bi bi-map"></i>
+                            </div>
+
+                            <div>
+
+                                <p>Total Treks</p>
+
+                                <h3>
+                                    {{ total_treks }}
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="dashboard-card-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+
+                            <div>
+
+                                <p>Total Users</p>
+
+                                <h3>
+                                    {{ total_users }}
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="dashboard-card-icon">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+
+                            <div>
+
+                                <p>Trek Staff</p>
+
+                                <h3>
+                                    {{ total_staff }}
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <div class="dashboard-card">
+
+                            <div class="dashboard-card-icon">
+                                <i class="bi bi-journal-check"></i>
+                            </div>
+
+                            <div>
+
+                                <p>Total Bookings</p>
+
+                                <h3>
+                                    {{ total_bookings }}
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4 mt-2">
+                    <div class="col-lg-5">
+
+                        <div class="dashboard-section">
+
+                            <div class="section-title">
+
+                                <div>
+
+                                    <h4>
+                                        Quick Management
+                                    </h4>
+
+                                    <p>
+                                        Access admin functions
+                                    </p>
+
+                                </div>
+
+                            </div>
+                            <div class="management-list">
+
+                                <a href="{{ url_for('manage_treks') }}" class="management-item">
+
+                                    <div class="management-icon">
+                                        <i class="bi bi-signpost-2"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h6>
+                                            Manage Treks
+                                        </h6>
+
+                                        <p>
+                                            Add, edit and manage treks
+                                        </p>
+
+                                    </div>
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </a>
+
+
+                                <a href="{{ url_for('manage_staff') }}" class="management-item">
+
+                                    <div class="management-icon">
+                                        <i class="bi bi-person-badge"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h6>
+                                            Manage Trek Staff
+                                        </h6>
+
+                                        <p>
+                                            Approve and manage staff
+                                        </p>
+
+                                    </div>
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </a>
+
+
+                                <a href="{{ url_for('manage_users') }}" class="management-item">
+
+                                    <div class="management-icon">
+                                        <i class="bi bi-people"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h6>
+                                            Manage Users
+                                        </h6>
+
+                                        <p>
+                                            View and manage trekkers
+                                        </p>
+
+                                    </div>
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-7">
+
+                        <div class="dashboard-section">
+
+                            <div class="section-title">
+
+                                <div>
+
+                                    <h4>
+                                        Recent Bookings
+                                    </h4>
+
+                                    <p>
+                                        Latest trek booking records
+                                    </p>
+
+                                </div>
+
+                                <a href="{{ url_for('admin_bookings') }}" class="view-link">
+                                    View All
+                                </a>
+
+                            </div>
+
+
+                            <div class="table-responsive">
+
+                                <table class="table dashboard-table">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>User</th>
+
+                                            <th>Trek</th>
+
+                                            <th>Status</th>
+
+                                        </tr>
+
+                                    </thead>
+
+
+                                    <tbody>
+
+                                        {% for booking in recent_bookings %}
+
+                                        <tr>
+
+                                            <td>
+                                                {{ booking.user.name }}
+                                            </td>
+
+                                            <td>
+                                                {{ booking.trek.name }}
+                                            </td>
+
+                                            <td>
+
+                                                <span class="booking-status">
+                                                    {{ booking.booking_status }}
+                                                </span>
+
+                                            </td>
+
+                                        </tr>
+
+                                        {% else %}
+
+                                        <tr>
+
+                                            <td colspan="3" class="text-center no-data">
+                                                No booking records available.
+                                            </td>
+
+                                        </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

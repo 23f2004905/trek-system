@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}
+Payment - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="trekker-layout">
+
+    <aside class="trekker-sidebar">
+
+        <h3 class="trekker-sidebar-title">
+            TREKKER PANEL
+        </h3>
+
+        <nav class="trekker-sidebar-nav">
+
+            <a href="{{ url_for('trekker_dashboard') }}">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('browse_treks') }}">
+                <i class="bi bi-map"></i>
+                <span>Browse Treks</span>
+            </a>
+
+            <a href="{{ url_for('my_bookings') }}" class="active">
+                <i class="bi bi-journal-check"></i>
+                <span>My Bookings</span>
+            </a>
+
+            <a href="{{ url_for('trekking_history') }}">
+                <i class="bi bi-clock-history"></i>
+                <span>Trekking History</span>
+            </a>
+
+            <a href="{{ url_for('trekker_profile') }}">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="trekker-sidebar-logout">
+
+            <a href="{{ url_for('logout') }}">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="staff-main">
+
+        <a href="{{ url_for('my_bookings') }}" class="payment-back-link">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to My Bookings
+
+        </a>
+
+        <div class="payment-page-header">
+
+            <p class="payment-label">
+                TREK PAYMENT
+            </p>
+
+            <h1>Complete Payment</h1>
+
+            <p>
+                Secure your trekking adventure by completing payment.
+            </p>
+
+        </div>
+
+        <div class="payment-card">
+
+            <div class="payment-card-header">
+
+                <div class="payment-icon">
+
+                    <i class="bi bi-credit-card"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>
+                        {{ booking.trek.trek_name }}
+                    </h2>
+
+                    <p>
+                        Complete your trek booking payment
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="payment-details-grid">
+
+                <div class="payment-detail-item">
+
+                    <span>Booking ID</span>
+
+                    <strong>
+                        #{{ booking.id }}
+                    </strong>
+
+                </div>
+
+
+                <div class="payment-detail-item">
+
+                    <span>Trek</span>
+
+                    <strong>
+                        {{ booking.trek.trek_name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="payment-detail-item">
+
+                    <span>Location</span>
+
+                    <strong>
+                        <i class="bi bi-geo-alt"></i>
+
+                        {{ booking.trek.location }}
+                    </strong>
+
+                </div>
+
+
+                <div class="payment-detail-item">
+
+                    <span>Payment Status</span>
+
+                    <strong class="payment-pending-status">
+
+                        <i class="bi bi-clock"></i>
+
+                        {{ booking.payment_status }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="payment-info-box">
+
+                <i class="bi bi-shield-check"></i>
+
+                <div>
+
+                    <strong>Secure Payment</strong>
+
+                    <p>
+                        This is a simulated payment for the
+                        Trailscape trekking management system.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="payment-action">
+
+                <a href="{{ url_for('my_bookings') }}" class="payment-cancel-btn">
+
+                    Cancel
+
+                </a>
+
+
+                <form method="POST">
+
+                    <button type="submit" class="confirm-payment-btn">
+
+                        <i class="bi bi-lock"></i>
+
+                        Confirm Payment
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

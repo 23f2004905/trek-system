@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}
+Trek Details - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="staff-layout">
+
+    <aside class="staff-sidebar">
+
+        <div class="staff-panel-title">
+            STAFF PANEL
+        </div>
+
+        <a href="{{ url_for('staff_dashboard') }}" class="staff-nav">
+
+            <i class="bi bi-grid"></i>
+            Dashboard
+
+        </a>
+
+        <a href="{{ url_for('staff_profile') }}" class="staff-nav">
+
+            <i class="bi bi-person"></i>
+            My Profile
+
+        </a>
+
+        <div class="staff-logout">
+
+            <a href="{{ url_for('logout') }}" class="staff-nav">
+
+                <i class="bi bi-box-arrow-left"></i>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="staff-main">
+
+        <a href="{{ url_for('staff_dashboard') }}" class="staff-back-link">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+
+        </a>
+
+
+        <div class="staff-page-header">
+
+            <div>
+
+                <p class="staff-label">
+                    TREK DETAILS
+                </p>
+
+                <h1>
+                    {{ trek.trek_name }}
+                </h1>
+
+                <p class="staff-subtitle">
+                    View assigned trek information.
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('staff_update_trek',
+                trek_id=trek.id) }}" class="staff-primary-btn">
+
+                <i class="bi bi-pencil-square"></i>
+                Manage Trek
+
+            </a>
+
+        </div>
+
+
+        <div class="trek-detail-card">
+
+            <div class="trek-detail-grid">
+
+                <div class="trek-detail-item">
+
+                    <span>Location</span>
+
+                    <strong>
+                        {{ trek.location }}
+                    </strong>
+
+                </div>
+
+
+                <div class="trek-detail-item">
+
+                    <span>Difficulty</span>
+
+                    <strong>
+                        {{ trek.difficulty }}
+                    </strong>
+
+                </div>
+
+
+                <div class="trek-detail-item">
+
+                    <span>Duration</span>
+
+                    <strong>
+                        {{ trek.duration }} Days
+                    </strong>
+
+                </div>
+
+
+                <div class="trek-detail-item">
+
+                    <span>Available Slots</span>
+
+                    <strong>
+                        {{ trek.available_slots }}
+                    </strong>
+
+                </div>
+
+
+                <div class="trek-detail-item">
+
+                    <span>Registered Participants</span>
+
+                    <strong>
+                        {{ participant_count }}
+                    </strong>
+
+                </div>
+
+
+                <div class="trek-detail-item">
+
+                    <span>Trek Status</span>
+
+                    <strong>
+                        {{ trek.status }}
+                    </strong>
+
+                </div>
+
+
+                <div class="trek-detail-item">
+
+                    <span>Start Date</span>
+
+                    <strong>
+
+                        {% if trek.start_date %}
+
+                        {{ trek.start_date.strftime('%d-%m-%Y') }}
+
+                        {% else %}
+
+                        Not Scheduled
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+
+                <div class="trek-detail-item">
+
+                    <span>End Date</span>
+
+                    <strong>
+
+                        {% if trek.end_date %}
+
+                        {{ trek.end_date.strftime('%d-%m-%Y') }}
+
+                        {% else %}
+
+                        Not Scheduled
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="trek-description">
+
+                <span>Description</span>
+
+                <p>
+
+                    {% if trek.description %}
+
+                    {{ trek.description }}
+
+                    {% else %}
+
+                    No trek description available.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <div class="trek-detail-actions">
+
+                <a href="{{ url_for('trek_participants',
+                    trek_id=trek.id) }}" class="staff-secondary-btn">
+
+                    <i class="bi bi-people"></i>
+                    View Participants
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

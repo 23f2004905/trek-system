@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}
+Staff Dashboard - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 dashboard-sidebar">
+
+                <div class="sidebar-heading">
+                    <p>STAFF PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="{{ url_for('staff_dashboard') }}" class="sidebar-link active">
+                        <i class="bi bi-grid"></i>Dashboard
+                    </a>
+
+                    <a href="{{ url_for('staff_profile') }}" class="sidebar-link">
+                        <i class="bi bi-person"></i>My Profile
+                    </a>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <a href="{{ url_for('logout') }}" class="sidebar-link">
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-10 dashboard-content">
+                <div class="dashboard-header">
+                    <div>
+                        <p class="dashboard-label">
+                            STAFF DASHBOARD
+                        </p>
+
+                        <h2>
+                            Welcome, {{ user.name }}
+                        </h2>
+
+                        <p>
+                            Manage your assigned treks and participants.
+                        </p>
+
+                    </div>
+
+
+                    <a href="{{ url_for('staff_profile') }}" class="btn save-button">
+                        <i class="bi bi-person-gear"></i>
+                        Update Profile
+                    </a>
+
+                </div>
+
+                <div class="row dashboard-stats-row">
+                    <div class="col-lg-4">
+
+                        <div class="dashboard-stat-card">
+
+                            <div class="stat-icon">
+                                <i class="bi bi-map"></i>
+
+                            </div>
+
+                            <div>
+                                <p>Assigned Treks</p>
+
+                                <h3>
+                                    {{ trek_data|length }}
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+
+                        <div class="dashboard-stat-card">
+
+                            <div class="stat-icon">
+
+                                <i class="bi bi-people"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>Total Participants</p>
+
+                                <h3>
+
+                                    {% set participant_count = namespace(total=0) %}
+
+                                    {% for item in trek_data %}
+
+                                    {% set participant_count.total =
+                                    participant_count.total + item.registered_count %}
+
+                                    {% endfor %}
+
+                                    {{ participant_count.total }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+
+                        <div class="dashboard-stat-card">
+
+                            <div class="stat-icon">
+
+                                <i class="bi bi-check-circle"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>Completed Treks</p>
+
+                                <h3>
+
+                                    {% set completed_count = namespace(total=0) %}
+
+                                    {% for item in trek_data %}
+
+                                    {% if item.trek.status == "Completed" %}
+
+                                    {% set completed_count.total =
+                                    completed_count.total + 1 %}
+
+                                    {% endif %}
+
+                                    {% endfor %}
+
+                                    {{ completed_count.total }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="staff-trek-section">
+                    <div class="section-header">
+                        <div>
+
+                            <h3>
+                                Assigned Treks
+                            </h3>
+
+                            <p>
+                                Treks currently assigned to you
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+
+                        <div class="record-count">
+                            {{ trek_data|length }} Records
+                        </div>
+
+
+                        <div class="table-responsive">
+                            <table class="table staff-trek-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Trek</th>
+                                        <th>Location</th>
+                                        <th>Slots</th>
+                                        <th>Participants</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+                                    {% for item in trek_data %}
+                                    <tr>
+                                        <td>
+                                            #{{ item.trek.id }}
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                {{ item.trek.trek_name }}
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            {{ item.trek.location }}
+                                        </td>
+
+                                        <td>
+                                            {{ item.trek.available_slots }}
+                                        </td>
+
+                                        <td>
+                                            <div class="participant-count">
+                                                <i class="bi bi-people"></i>
+                                                {{ item.registered_count }}
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            {% if item.trek.status == "Open" %}
+
+                                            <span class="trek-status status-open">
+                                                {{ item.trek.status }}
+                                            </span>
+
+                                            {% elif item.trek.status == "Closed" %}
+
+                                            <span class="trek-status status-closed">
+                                                {{ item.trek.status }}
+                                            </span>
+
+                                            {% elif item.trek.status == "Completed" %}
+
+                                            <span class="trek-status status-completed">
+                                                {{ item.trek.status }}
+                                            </span>
+
+                                            {% else %}
+
+                                            <span class="trek-status status-ongoing">
+                                                {{ item.trek.status }}
+                                            </span>
+
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <div class="staff-actions">
+                                                <a href="{{ url_for(
+                                                        'staff_trek_details',
+                                                        trek_id=item.trek.id
+                                                    ) }}" class="staff-action-btn view-btn" title="View Trek">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+
+                                                <a href="{{ url_for(
+                                                        'staff_update_trek',
+                                                        trek_id=item.trek.id
+                                                    ) }}" class="staff-action-btn manage-btn" title="Manage Trek">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+
+                                                <a href="{{ url_for(
+                                                        'trek_participants',
+                                                        trek_id=item.trek.id
+                                                    ) }}" class="staff-action-btn participant-btn"
+                                                    title="View Participants">
+                                                    <i class="bi bi-people"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    {% else %}
+
+                                    <tr>
+                                        <td colspan="7">
+                                            <div class="staff-empty-state">
+                                                <i class="bi bi-map"></i>
+
+                                                <h4>
+                                                    No treks assigned
+                                                </h4>
+
+                                                <p>
+                                                    You currently do not have any assigned treks.
+                                                </p>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

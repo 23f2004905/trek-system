@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block title %}
+Trekking History - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="trekker-layout">
+    <aside class="trekker-sidebar">
+
+        <h3 class="trekker-sidebar-title">
+            TREKKER PANEL
+        </h3>
+
+        <nav class="trekker-sidebar-nav">
+
+            <a href="{{ url_for('trekker_dashboard') }}"
+                class="{% if request.endpoint == 'trekker_dashboard' %}active{% endif %}">
+
+                <i class="bi bi-grid"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('browse_treks') }}"
+                class="{% if request.endpoint in ['browse_treks', 'trekker_trek_details'] %}active{% endif %}">
+
+                <i class="bi bi-map"></i>
+
+                <span>Browse Treks</span>
+
+            </a>
+
+
+            <a href="{{ url_for('my_bookings') }}" class="{% if request.endpoint == 'my_bookings' %}active{% endif %}">
+
+                <i class="bi bi-journal-check"></i>
+
+                <span>My Bookings</span>
+
+            </a>
+
+
+            <a href="{{ url_for('trekking_history') }}"
+                class="{% if request.endpoint == 'trekking_history' %}active{% endif %}">
+
+                <i class="bi bi-clock-history"></i>
+
+                <span>Trekking History</span>
+
+            </a>
+
+
+            <a href="{{ url_for('trekker_profile') }}"
+                class="{% if request.endpoint == 'trekker_profile' %}active{% endif %}">
+
+                <i class="bi bi-person"></i>
+
+                <span>My Profile</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="trekker-sidebar-logout">
+
+            <a href="{{ url_for('logout') }}">
+
+                <i class="bi bi-box-arrow-left"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="trekker-main">
+        <div class="history-header">
+            <div>
+                <p class="history-label">
+                    TREKKING ACTIVITY
+                </p>
+
+                <h1>
+                    Trekking History
+                </h1>
+
+                <p>
+                    Track your trekking adventures and booking activity.
+                </p>
+
+            </div>
+
+            <div class="history-header-icon">
+
+                <i class="bi bi-clock-history"></i>
+
+            </div>
+
+        </div>
+
+        <div class="history-stats">
+            <div class="history-stat-card">
+                <div class="history-stat-icon booked">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+
+                <div>
+                    <span>
+                        Active Bookings
+                    </span>
+
+                    <h2>
+                        {{ booked_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-stat-card">
+                <div class="history-stat-icon completed">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div>
+                    <span>
+                        Completed Treks
+                    </span>
+
+                    <h2>
+                        {{ completed_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-stat-card">
+                <div class="history-stat-icon cancelled">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        Cancelled Bookings
+                    </span>
+
+                    <h2>
+                        {{ cancelled_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <section class="history-section">
+            <div class="history-section-header">
+                <div>
+                    <h2>
+                        Booking History
+                    </h2>
+
+                    <p>
+                        Complete record of your trekking bookings
+                    </p>
+
+                </div>
+
+
+                <span class="history-record-count">
+                    {{ bookings|length }}
+                    {% if bookings|length == 1 %}
+
+                    Booking
+
+                    {% else %}
+
+                    Bookings
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Trek</th>
+
+                            <th>Location</th>
+
+                            <th>Booking Date</th>
+
+                            <th>Payment</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>
+                                <span class="history-booking-id">
+
+                                    #{{ booking.id }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                <div class="history-trek-name">
+                                    <div class="history-trek-icon">
+
+                                        <i class="bi bi-map"></i>
+
+                                    </div>
+                                    <strong>
+
+                                        {{ booking.trek.trek_name }}
+
+                                    </strong>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="history-location">
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    {{ booking.trek.location }}
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <div class="history-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    {{ booking.booking_date.strftime('%d-%m-%Y') }}
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <span class="payment-status-badge 
+                                {% if booking.payment_status == 'Paid' %} payment-status-paid
+                                {% else %}
+                                payment-status-pending
+                                {% endif %}">
+                                    {{ booking.payment_status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="booking-status-badge
+                                {% if booking.booking_status == 'Booked' %}
+                                    booking-status-booked
+                                {% elif booking.booking_status == 'Completed' %}
+                                    booking-status-completed
+                                {% else %}
+                                    booking-status-cancelled
+                                {% endif %}">
+                                    {{ booking.booking_status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">
+                                <div class="history-empty-state">
+                                    <div class="history-empty-icon">
+                                        <i class="bi bi-clock-history"></i>
+
+                                    </div>
+                                    <h3>
+                                        No trekking history
+
+                                    </h3>
+                                    <p>
+                                        Your trekking activity will appear here.
+                                    </p>
+
+                                    <a href="{{ url_for('browse_treks') }}" class="history-browse-btn">
+                                        <i class="bi bi-map"></i>
+                                        Explore Treks
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

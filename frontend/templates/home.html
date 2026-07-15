@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block title %}
+Trailscape - Home
+{% endblock %}
+
+{% block content %}
+
+<section class="home-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <p class="welcome-text">
+                    Welcome to Trailscape
+                </p>
+
+                <h1 class="home-title">
+                    Plan and book your
+                    next trekking adventure
+                </h1>
+
+                <p class="home-description">
+                    Trailscape is a trekking management platform
+                    where users can explore available treks,
+                    check trek details and book a trek easily.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="{{ url_for('register') }}" class="btn main-button me-2">
+                        Explore Treks
+                    </a>
+
+                    <a href="{{ url_for('login') }}" class="btn login-button">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+
+                <div class="trek-info-box">
+
+                    <i class="bi bi-signpost-2-fill trek-main-icon"></i>
+
+                    <h3>
+                        Start your journey
+                    </h3>
+
+                    <p>
+                        Register as a trekker and discover
+                        available trekking destinations.
+                    </p>
+
+                    <div class="small-info">
+
+                        <div>
+                            <i class="bi bi-search"></i>
+                            Find Treks
+                        </div>
+
+                        <div>
+                            <i class="bi bi-calendar-check"></i>
+                            Book Online
+                        </div>
+
+                        <div>
+                            <i class="bi bi-clock-history"></i>
+                            Track History
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2>
+                What can you do on Trailscape?
+            </h2>
+
+            <p class="section-description">
+                A simple platform to manage your trekking activities.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="simple-feature-card">
+
+                    <i class="bi bi-map feature-icon"></i>
+
+                    <h4>
+                        Explore Treks
+                    </h4>
+
+                    <p>
+                        View open treks and search based on
+                        location and difficulty level.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="simple-feature-card">
+
+                    <i class="bi bi-journal-check feature-icon"></i>
+
+                    <h4>
+                        Easy Booking
+                    </h4>
+
+                    <p>
+                        Check available slots and book your
+                        preferred trek through the application.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="simple-feature-card">
+
+                    <i class="bi bi-person-check feature-icon"></i>
+
+                    <h4>
+                        Trek Management
+                    </h4>
+
+                    <p>
+                        Trek staff can manage assigned treks,
+                        participants and trek status.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="roles-section">
+
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+            Who uses Trailscape?
+        </h2>
+
+
+        <div class="row justify-content-center g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="role-card">
+
+                    <i class="bi bi-person role-icon"></i>
+
+                    <h5>Trekker</h5>
+
+                    <p>
+                        Browse treks, make bookings
+                        and view trekking history.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="role-card">
+
+                    <i class="bi bi-person-badge role-icon"></i>
+
+                    <h5>Trek Staff</h5>
+
+                    <p>
+                        Manage assigned treks and
+                        registered participants.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="role-card">
+
+                    <i class="bi bi-shield-check role-icon"></i>
+
+                    <h5>Admin</h5>
+
+                    <p>
+                        Manage treks, users, staff
+                        and booking records.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="site-footer">
+
+    <div class="container text-center">
+
+        <h5>
+            Trailscape
+        </h5>
+
+        <p>
+            Trekking Management Application
+        </p>
+
+    </div>
+
+</footer>
+
+{% endblock %}

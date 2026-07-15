@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+My Bookings - Trailscape
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="trekker-layout">
+    <aside class="trekker-sidebar">
+        <h3 class="trekker-sidebar-title">
+            TREKKER PANEL
+        </h3>
+        <nav class="trekker-sidebar-nav">
+            <a href="{{ url_for('trekker_dashboard') }}"
+                class="{% if request.endpoint == 'trekker_dashboard' %}active{% endif %}">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('browse_treks') }}"
+                class="{% if request.endpoint in ['browse_treks', 'trekker_trek_details'] %}active{% endif %}">
+                <i class="bi bi-map"></i>
+                <span>Browse Treks</span>
+            </a>
+
+            <a href="{{ url_for('my_bookings') }}" class="{% if request.endpoint == 'my_bookings' %}active{% endif %}">
+                <i class="bi bi-journal-check"></i>
+                <span>My Bookings</span>
+            </a>
+            <a href="{{ url_for('trekking_history') }}"
+                class="{% if request.endpoint == 'trekking_history' %}active{% endif %}">
+                <i class="bi bi-clock-history"></i>
+                <span>Trekking History</span>
+            </a>
+            <a href="{{ url_for('trekker_profile') }}"
+                class="{% if request.endpoint == 'trekker_profile' %}active{% endif %}">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+
+        <div class="trekker-sidebar-logout">
+            <a href="{{ url_for('logout') }}"> <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="trekker-main">
+        <div class="bookings-header">
+            <div>
+                <p class="bookings-label">
+                    TREK BOOKINGS
+                </p>
+                <h1>
+                    My Bookings
+                </h1>
+                <p>
+                    View and manage your booked trekking adventures.
+                </p>
+            </div>
+
+            <a href="{{ url_for('browse_treks') }}" class="bookings-browse-btn">
+                <i class="bi bi-map"></i>
+                Browse Treks
+
+            </a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+        {% for message in messages %}
+
+        <div class="alert trail-alert alert-dismissible fade show">
+
+            <i class="bi bi-check-circle me-2"></i>
+
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+        <section class="bookings-section">
+            <div class="bookings-section-header">
+                <div>
+                    <h2>
+                        Booked Treks
+                    </h2>
+
+
+                    <p>
+                        Treks you have currently booked
+                    </p>
+
+                </div>
+                <span class="bookings-record-count">
+                    {{ bookings|length }}
+                    {% if bookings|length == 1 %}
+                    Booking
+                    {% else %}
+                    Bookings
+                    {% endif %}
+
+                </span>
+            </div>
+
+            <div class="bookings-table-wrapper">
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Trek</th>
+                            <th>Booking Date</th>
+
+                            <th>Booking Status</th>
+                            <th>Payment Status</th>
+                            <th>Trek Status</th>
+                            <th>Action</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>
+                                <span class="booking-id">
+                                    #{{ booking.id }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="booking-trek-name">
+                                    <div class="booking-trek-icon">
+                                        <i class="bi bi-map"></i>
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            {{ booking.trek.trek_name }}
+                                        </strong>
+
+                                        <span>
+                                            {{ booking.trek.location }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="booking-date">
+                                    <i class="bi bi-calendar3"></i>
+
+                                    <span>
+                                        {{ booking.booking_date.strftime('%d-%m-%Y') }}
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="booking-status-badge
+                                    {% if booking.booking_status == 'Booked' %}
+                                        booking-status-booked
+                                    {% elif booking.booking_status == 'Completed' %}
+                                        booking-status-completed
+                                    {% else %}
+                                        booking-status-cancelled
+                                    {% endif %}
+                                ">
+                                    {{ booking.booking_status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if booking.payment_status == "Paid" %}
+
+                                <span class="status-badge status-paid">
+                                    Paid
+                                </span>
+
+                                {% elif booking.payment_status == "Refunded" %}
+
+                                <span class="status-badge status-refunded">
+                                    Refunded
+                                </span>
+
+                                {% else %}
+
+                                <span class="status-badge status-pending">
+                                    Pending
+                                </span>
+
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="trek-booking-status">
+                                    {{ booking.trek.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="booking-actions">
+                                    {% if booking.payment_status == "Pending"
+                                    and booking.booking_status == "Booked" %}
+
+                                    <a href="{{ url_for('trekker_payment',
+                                                        booking_id=booking.id) }}" class="pay-now-btn">
+                                        <i class="bi bi-credit-card"></i>
+                                        Pay Now
+                                    </a>
+
+                                    {% elif booking.payment_status == "Paid" %}
+
+                                    <span class="payment-completed">
+                                        <i class="bi bi-check-circle"></i>
+                                        Paid
+                                    </span>
+
+                                    {% endif %}
+
+                                    {% if booking.booking_status == "Booked"
+                                    and booking.trek.status == "Open" %}
+
+                                    <form method="POST" action="{{ url_for('cancel_booking',
+                                                            booking_id=booking.id) }}">
+                                        <button type="submit" class="cancel-booking-btn"
+                                            onclick="return confirm('Are you sure you want to cancel this booking?')">
+                                            <i class="bi bi-x-circle"></i>
+                                            Cancel
+                                        </button>
+                                    </form>
+
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7">
+                                <div class="bookings-empty-state">
+                                    <div class="bookings-empty-icon">
+                                        <i class="bi bi-journal-x"></i>
+                                    </div>
+
+                                    <h3>
+                                        No bookings yet
+                                    </h3>
+
+                                    <p>
+                                        You haven't booked any trekking adventures yet.
+                                    </p>
+
+                                    <a href="{{ url_for('browse_treks') }}" class="empty-browse-btn">
+                                        <i class="bi bi-map"></i>
+                                        Explore Treks
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+{% endblock %}

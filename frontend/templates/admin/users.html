@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}
+Manage Users - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 dashboard-sidebar">
+                <div class="sidebar-heading">
+                    <p>ADMIN PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link">
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('manage_treks') }}" class="sidebar-link">
+                        <i class="bi bi-map"></i>
+                        Manage Treks
+                    </a>
+
+                    <a href="{{ url_for('manage_users') }}" class="sidebar-link active">
+                        <i class="bi bi-people"></i>
+                        Users
+                    </a>
+
+                    <a href="{{ url_for('manage_staff') }}" class="sidebar-link">
+                        <i class="bi bi-person-badge"></i>
+                        Trek Staff
+                    </a>
+
+                    <a href="{{ url_for('admin_bookings') }}" class="sidebar-link">
+                        <i class="bi bi-journal-check"></i>
+                        Bookings
+                    </a>
+
+                </div>
+
+                <div class="sidebar-bottom">
+
+                    <a href="{{ url_for('logout') }}" class="sidebar-link">
+
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-10 dashboard-content">
+                <div class="dashboard-header">
+                    <div>
+                        <p class="dashboard-small-title">
+                            USER MANAGEMENT
+                        </p>
+
+                        <h2>Manage Trekkers</h2>
+
+                        <p>
+                            View and manage registered trekker accounts.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="trek-toolbar">
+                    <form method="GET" class="trek-search-form">
+
+                        <div class="trek-search-box">
+
+                            <i class="bi bi-search"></i>
+
+                            <input type="text" name="search" placeholder="Search user by name or ID"
+                                value="{{ search }}">
+                        </div>
+
+                        <button type="submit" class="btn search-button">
+                            Search
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-table-box">
+
+                    <div class="admin-table-heading">
+
+                        <div>
+
+                            <h4>All Trekkers</h4>
+
+                            <p>
+                                Registered trekker accounts in Trailscape
+                            </p>
+
+                        </div>
+
+                        <span class="record-count">
+                            {{ users|length }} Records
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table admin-main-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for user in users %}
+
+                                <tr>
+                                    <td>
+                                        #{{ loop.index }}
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ user.name }}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        {{ user.email }}
+                                    </td>
+
+
+                                    <td>
+                                        {% if user.phone %}
+
+                                        {{ user.phone }}
+
+                                        {% else %}
+
+                                        <span class="not-assigned">
+                                            Not Provided
+                                        </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        {% if user.status == "active" %}
+
+                                        <span class="trek-status">
+                                            Active
+                                        </span>
+
+                                        {% else %}
+
+                                        <span class="difficulty-badge">
+                                            Blacklisted
+                                        </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <div class="table-actions">
+
+                                            {% if user.status == "active" %}
+
+                                            <form method="POST"
+                                                action="{{ url_for('blacklist_user', user_id=user.id) }}"
+                                                class="d-inline"
+                                                onsubmit="return confirm('Are you sure you want to blacklist this user?')">
+
+                                                <button type="submit" class="action-button delete-action"
+                                                    title="Blacklist User">
+
+                                                    <i class="bi bi-person-x"></i>
+
+                                                </button>
+
+                                            </form>
+
+                                            {% else %}
+
+                                            <form method="POST" action="{{ url_for('activate_user', user_id=user.id) }}"
+                                                class="d-inline"
+                                                onsubmit="return confirm('Are you sure you want to activate this user?')">
+
+                                                <button type="submit" class="action-button edit-action"
+                                                    title="Activate User">
+
+                                                    <i class="bi bi-person-check"></i>
+
+                                                </button>
+
+                                            </form>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+                                {% else %}
+
+                                <tr>
+                                    <td colspan="6" class="text-center no-data">
+                                        No trekker accounts available.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

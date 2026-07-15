@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-10">
+
+                <div class="auth-box">
+
+                    <div class="row g-0">
+
+                        <div class="col-md-5 auth-side register-side">
+
+                            <div>
+
+                                <i class="bi bi-backpack-fill auth-side-icon"></i>
+
+                                <h2>
+                                    Join Trailscape
+                                </h2>
+
+                                <p>
+                                    Create your account and start
+                                    exploring available trekking adventures.
+                                </p>
+
+
+                                <div class="register-info">
+
+                                    <p>
+                                        <i class="bi bi-check-circle"></i>
+                                        Browse available treks
+                                    </p>
+
+                                    <p>
+                                        <i class="bi bi-check-circle"></i>
+                                        Book trekking adventures
+                                    </p>
+
+                                    <p>
+                                        <i class="bi bi-check-circle"></i>
+                                        Track your trekking history
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-7 auth-form-side">
+
+                            <h3>
+                                Create Account
+                            </h3>
+
+                            <p class="auth-subtitle">
+                                Fill in your details to register.
+                            </p>
+
+
+                            <form method="POST">
+
+                                <div class="mb-2">
+
+                                    <label class="form-label">
+                                        Full Name
+                                    </label>
+
+                                    <input type="text" name="name" class="form-control"
+                                        placeholder="Enter your full name" minlength="3" maxlength="100" required>
+
+                                </div>
+
+
+                                <div class="mb-2">
+
+                                    <label class="form-label">
+                                        Email Address
+                                    </label>
+
+                                    <input type="email" name="email" class="form-control" placeholder="Enter your email"
+                                        maxlength="120" required>
+
+                                </div>
+
+
+                                <div class="row">
+
+                                    <div class="col-md-6">
+
+                                        <div class="mb-2">
+
+                                            <label class="form-label">
+                                                Password
+                                            </label>
+
+                                            <input type="password" name="password" class="form-control"
+                                                placeholder="Minimum 6 characters" minlength="6" required>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-md-6">
+
+                                        <div class="mb-2">
+
+                                            <label class="form-label">
+                                                Phone Number
+                                            </label>
+
+                                            <input type="tel" name="phone" class="form-control"
+                                                placeholder="10 digit number" pattern="[0-9]{10}" maxlength="10"
+                                                required>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Register As
+                                    </label>
+
+                                    <select name="role" class="form-select" required>
+
+                                        <option value="">
+                                            Select your role
+                                        </option>
+
+                                        <option value="trekker">
+                                            Trekker
+                                        </option>
+
+                                        <option value="staff">
+                                            Trek Staff
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <button type="submit" class="btn auth-button w-100">
+                                    Create Account
+                                </button>
+
+                            </form>
+
+
+                            <p class="auth-bottom-text">
+
+                                Already registered?
+
+                                <a href="{{ url_for('login') }}">
+                                    Login here
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

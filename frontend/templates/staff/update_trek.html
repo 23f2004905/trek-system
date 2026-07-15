@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}
+Manage Trek - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="staff-layout">
+
+    <aside class="staff-sidebar">
+
+        <div class="staff-panel-title">
+            STAFF PANEL
+        </div>
+
+        <a href="{{ url_for('staff_dashboard') }}" class="staff-nav">
+
+            <i class="bi bi-grid"></i>
+            Dashboard
+
+        </a>
+
+        <a href="{{ url_for('staff_profile') }}" class="staff-nav">
+
+            <i class="bi bi-person"></i>
+            My Profile
+
+        </a>
+
+        <div class="staff-logout">
+
+            <a href="{{ url_for('logout') }}" class="staff-nav">
+
+                <i class="bi bi-box-arrow-left"></i>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="staff-main">
+
+        <a href="{{ url_for('staff_dashboard') }}" class="staff-back-link">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+
+        </a>
+
+
+        <div class="staff-page-header">
+
+            <div>
+
+                <p class="staff-label">
+                    TREK MANAGEMENT
+                </p>
+
+                <h1>
+                    Manage {{ trek.trek_name }}
+                </h1>
+
+                <p class="staff-subtitle">
+                    Update available slots and trek progress.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="staff-form-card">
+
+            <div class="staff-form-title">
+
+                <div class="staff-form-icon">
+
+                    <i class="bi bi-map"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Trek Operations</h2>
+
+                    <p>
+                        Manage operational details of your assigned trek.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form method="POST">
+
+                <div class="staff-form-grid">
+
+                    <div class="staff-form-group">
+
+                        <label>
+                            Trek Name
+                        </label>
+
+                        <input type="text" value="{{ trek.trek_name }}" disabled>
+
+                    </div>
+
+
+                    <div class="staff-form-group">
+
+                        <label>
+                            Location
+                        </label>
+
+                        <input type="text" value="{{ trek.location }}" disabled>
+
+                    </div>
+
+
+                    <div class="staff-form-group">
+
+                        <label for="available_slots">
+                            Available Slots
+                        </label>
+
+                        <input type="number" id="available_slots" name="available_slots"
+                            value="{{ trek.available_slots }}" min="0" required>
+
+                    </div>
+
+
+                    <div class="staff-form-group">
+
+                        <label for="status">
+                            Trek Status
+                        </label>
+
+                        <select id="status" name="status" required>
+
+                            <option value="Open" {% if trek.status=="Open" %} selected {% endif %}>
+                                Open
+                            </option>
+
+                            <option value="Closed" {% if trek.status=="Closed" %} selected {% endif %}>
+                                Closed
+                            </option>
+
+                            <option value="Ongoing" {% if trek.status=="Ongoing" %} selected {% endif %}>
+                                Ongoing
+                            </option>
+
+                            <option value="Completed" {% if trek.status=="Completed" %} selected {% endif %}>
+                                Completed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-information">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <div>
+
+                        <strong>Trek Status Guide</strong>
+
+                        <p>
+                            Open allows bookings. Closed stops new bookings.
+                            Ongoing means the trek has started. Completed
+                            finishes the trek and updates active bookings.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="staff-form-actions">
+
+                    <a href="{{ url_for('staff_dashboard') }}" class="staff-cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+
+                    <button type="submit" class="staff-primary-btn">
+
+                        <i class="bi bi-check-lg"></i>
+                        Update Trek
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

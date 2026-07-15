@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Trek - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 dashboard-sidebar">
+
+                <div class="sidebar-heading">
+                    <p>ADMIN PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link">
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('manage_treks') }}" class="sidebar-link active">
+                        <i class="bi bi-map"></i>
+                        Manage Treks
+                    </a>
+
+                    <a href="{{ url_for('manage_users') }}" class="sidebar-link">
+                        <i class="bi bi-people"></i>
+                        Users
+                    </a>
+
+                    <a href="{{ url_for('manage_staff') }}" class="sidebar-link">
+                        <i class="bi bi-person-badge"></i>
+                        Trek Staff
+                    </a>
+
+                    <a href="{{ url_for('admin_bookings') }}" class="sidebar-link">
+                        <i class="bi bi-journal-check"></i>
+                        Bookings
+                    </a>
+
+                </div>
+
+                <div class="sidebar-bottom">
+
+                    <a href="{{ url_for('logout') }}" class="sidebar-link">
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10 dashboard-content">
+
+                <div class="form-page-header">
+
+                    <a href="{{ url_for('manage_treks') }}" class="back-link">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Treks
+
+                    </a>
+
+                    <h2>Edit Trek</h2>
+
+                    <p>
+                        Update trek information and current status.
+                    </p>
+
+                </div>
+
+
+                <div class="admin-form-box">
+
+                    <div class="form-box-heading">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        <div>
+
+                            <h4>Trek Information</h4>
+
+                            <p>
+                                Edit the details of {{ trek.trek_name }}.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form method="POST">
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Trek Name
+                                    </label>
+
+                                    <input type="text" name="trek_name" class="form-control"
+                                        value="{{ trek.trek_name }}" minlength="3" maxlength="100" required>
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Location
+                                    </label>
+
+                                    <input type="text" name="location" class="form-control" value="{{ trek.location }}"
+                                        minlength="2" maxlength="100" required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Difficulty Level
+                                    </label>
+
+                                    <select name="difficulty" class="form-select" required>
+
+                                        <option value="Easy" {% if trek.difficulty=="Easy" %} selected {% endif %}>
+                                            Easy
+                                        </option>
+
+                                        <option value="Moderate" {% if trek.difficulty=="Moderate" %} selected {% endif
+                                            %}>
+                                            Moderate
+                                        </option>
+
+                                        <option value="Hard" {% if trek.difficulty=="Hard" %} selected {% endif %}>
+                                            Hard
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Duration
+                                    </label>
+
+                                    <input type="number" name="duration" class="form-control"
+                                        value="{{ trek.duration }}" min="1" required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Available Slots
+                                    </label>
+
+                                    <input type="number" name="available_slots" class="form-control"
+                                        value="{{ trek.available_slots }}" min="0" required>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Trek Status
+                                    </label>
+
+                                    <select name="status" class="form-select" required>
+
+                                        {% for status in ["Pending", "Approved", "Open", "Closed", "Completed"] %}
+
+                                        <option value="{{ status }}" {% if trek.status==status %} selected {% endif %}>
+                                            {{ status }}
+                                        </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Start Date
+                                    </label>
+
+                                    <input type="date" name="start_date"
+                                        value="{{ trek.start_date.strftime('%Y-%m-%d') }}" min="{{ today }}"
+                                        class="form-control" required>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        End Date
+                                    </label>
+
+                                    <input type="date" name="end_date" class="form-control"
+                                        value="{{ trek.end_date if trek.end_date else '' }}" required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Trek Description
+                            </label>
+
+                            <textarea name="description" class="form-control" rows="3" maxlength="500"
+                                placeholder="Enter a short description about the trek">{{ trek.description or '' }}</textarea>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <a href="{{ url_for('manage_treks') }}" class="btn cancel-button">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn save-button">
+                                <i class="bi bi-check-lg"></i>
+                                Update Trek
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

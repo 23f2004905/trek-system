@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}
+Trek Participants - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="staff-layout">
+
+    <aside class="staff-sidebar">
+
+        <div class="staff-panel-title">
+            STAFF PANEL
+        </div>
+
+        <a href="{{ url_for('staff_dashboard') }}" class="staff-nav">
+
+            <i class="bi bi-grid"></i>
+            Dashboard
+
+        </a>
+
+        <a href="{{ url_for('staff_profile') }}" class="staff-nav">
+
+            <i class="bi bi-person"></i>
+            My Profile
+
+        </a>
+
+        <div class="staff-logout">
+
+            <a href="{{ url_for('logout') }}" class="staff-nav">
+
+                <i class="bi bi-box-arrow-left"></i>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="staff-main">
+
+        <a href="{{ url_for('staff_dashboard') }}" class="staff-back-link">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+
+        </a>
+
+
+        <div class="staff-page-header">
+
+            <div>
+
+                <p class="staff-label">
+                    PARTICIPANT MANAGEMENT
+                </p>
+
+                <h1>
+                    {{ trek.trek_name }} Participants
+                </h1>
+
+                <p class="staff-subtitle">
+                    View and manage registered trekkers.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <section class="staff-section">
+
+            <div class="staff-section-header">
+
+                <div>
+
+                    <h2>Registered Trekkers</h2>
+
+                    <p>
+                        Participant booking records for this trek
+                    </p>
+
+                </div>
+
+                <span class="staff-record-count">
+
+                    {{ bookings|length }} Records
+
+                </span>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="staff-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Booking ID</th>
+
+                            <th>Trekker</th>
+
+                            <th>Email</th>
+
+                            <th>Phone</th>
+
+                            <th>Booking Date</th>
+
+                            <th>Status</th>
+
+                            <th>Manage</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+
+                            <td>
+                                #{{ booking.id }}
+                            </td>
+
+                            <td class="staff-trek-name">
+
+                                {{ booking.user.name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ booking.user.email }}
+
+                            </td>
+
+                            <td>
+
+                                {{ booking.user.phone }}
+
+                            </td>
+
+                            <td>
+
+                                {{ booking.booking_date.strftime('%d-%m-%Y') }}
+
+                            </td>
+
+                            <td>
+
+                                <span class="trek-status
+                                    status-{{ booking.booking_status|lower }}">
+
+                                    {{ booking.booking_status }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <form method="POST" action="{{ url_for(
+                                        'update_participant_booking',
+                                        booking_id=booking.id
+                                    ) }}" class="participant-status-form">
+
+                                    <select name="booking_status" required>
+
+                                        <option value="Booked" {% if booking.booking_status=="Booked" %} selected {%
+                                            endif %}>
+                                            Booked
+                                        </option>
+
+                                        <option value="Cancelled" {% if booking.booking_status=="Cancelled" %} selected
+                                            {% endif %}>
+                                            Cancelled
+                                        </option>
+
+                                        <option value="Completed" {% if booking.booking_status=="Completed" %} selected
+                                            {% endif %}>
+                                            Completed
+                                        </option>
+
+                                    </select>
+
+
+                                    <button type="submit" class="staff-save-status">
+
+                                        <i class="bi bi-check-lg"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                <div class="staff-empty-state">
+
+                                    <i class="bi bi-people"></i>
+
+                                    <h3>
+                                        No participants registered
+                                    </h3>
+
+                                    <p>
+                                        No trekkers have booked this trek yet.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

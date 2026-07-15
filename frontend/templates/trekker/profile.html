@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Profile - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="trekker-layout">
+
+    <aside class="trekker-sidebar">
+
+        <h3 class="trekker-sidebar-title">
+            TREKKER PANEL
+        </h3>
+
+        <nav class="trekker-sidebar-nav">
+
+            <a href="{{ url_for('trekker_dashboard') }}"
+                class="{% if request.endpoint == 'trekker_dashboard' %}active{% endif %}">
+
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="{{ url_for('browse_treks') }}"
+                class="{% if request.endpoint in ['browse_treks', 'trekker_trek_details'] %}active{% endif %}">
+
+                <i class="bi bi-map"></i>
+                <span>Browse Treks</span>
+
+            </a>
+
+            <a href="{{ url_for('my_bookings') }}" class="{% if request.endpoint == 'my_bookings' %}active{% endif %}">
+
+                <i class="bi bi-journal-check"></i>
+                <span>My Bookings</span>
+
+            </a>
+
+            <a href="{{ url_for('trekking_history') }}"
+                class="{% if request.endpoint == 'trekking_history' %}active{% endif %}">
+
+                <i class="bi bi-clock-history"></i>
+                <span>Trekking History</span>
+
+            </a>
+
+            <a href="{{ url_for('trekker_profile') }}"
+                class="{% if request.endpoint == 'trekker_profile' %}active{% endif %}">
+
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+
+            </a>
+
+        </nav>
+
+        <div class="trekker-sidebar-logout">
+
+            <a href="{{ url_for('logout') }}">
+
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="staff-main">
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+
+        <div class="profile-flash-message">
+
+            <i class="bi bi-check-circle"></i>
+
+            <span>{{ message }}</span>
+
+        </div>
+
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <a href="{{ url_for('trekker_dashboard') }}" class="profile-back-link">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+
+        </a>
+
+        <div class="profile-page-header">
+
+            <div>
+
+                <p class="profile-page-label">
+                    TREKKER PROFILE
+                </p>
+
+                <h1>My Profile</h1>
+
+            </div>
+
+            <p class="profile-header-description">
+                Manage your personal contact information.
+            </p>
+
+        </div>
+
+        <section class="profile-section">
+
+            <div class="profile-section-heading">
+
+                <i class="bi bi-person"></i>
+
+                <div>
+
+                    <h2>Profile Information</h2>
+
+                    <p>
+                        Update your trekker account details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form method="POST" action="{{ url_for('trekker_profile') }}" class="profile-form">
+
+
+                <div class="profile-form-grid">
+                    <div class="profile-form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input type="text" id="name" name="name" value="{{ user.name }}" required>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="email">
+                            Email Address</label>
+
+                        <input type="email" id="email" value="{{ user.email }}" disabled class="profile-disabled-input">
+
+                        <small>
+                            Email address cannot be changed.
+                        </small>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input type="tel" id="phone" name="phone" value="{{ user.phone or '' }}" pattern="[0-9]{10}"
+                            maxlength="10" minlength="10" placeholder="Enter 10 digit phone number" required>
+
+                        <small>Enter exactly 10 digits.</small>
+
+                    </div>
+
+
+                </div>
+
+                <div class="profile-form-actions">
+
+                    <a href="{{ url_for('trekker_dashboard') }}" class="profile-cancel-btn">
+                        Cancel
+
+                    </a>
+
+                    <button type="submit" class="profile-update-btn">
+                        <i class="bi bi-check-lg"></i>
+                        Update Profile
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

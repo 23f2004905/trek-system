@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}
+Assign Staff - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-lg-2 dashboard-sidebar">
+
+                <div class="sidebar-heading">
+                    <p>ADMIN PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link">
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('manage_treks') }}" class="sidebar-link active">
+                        <i class="bi bi-map"></i>
+                        Manage Treks
+                    </a>
+
+                    <a href="{{ url_for('manage_users') }}" class="sidebar-link">
+                        <i class="bi bi-people"></i>
+                        Users
+                    </a>
+
+                    <a href="{{ url_for('manage_staff') }}" class="sidebar-link">
+                        <i class="bi bi-person-badge"></i>
+                        Trek Staff
+                    </a>
+
+                    <a href="{{ url_for('admin_bookings') }}" class="sidebar-link">
+                        <i class="bi bi-journal-check"></i>
+                        Bookings
+                    </a>
+
+                </div>
+
+                <div class="sidebar-bottom">
+
+                    <a href="{{ url_for('logout') }}" class="sidebar-link">
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-10 dashboard-content">
+
+                <div class="form-page-header">
+
+                    <a href="{{ url_for('manage_treks') }}" class="back-link">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Treks
+
+                    </a>
+
+                    {% if trek.assigned_staff_id %}
+
+                    <h2>Update Trek Staff</h2>
+
+                    <p>
+                        Change the assigned staff member for this trek.
+                    </p>
+
+                    {% else %}
+
+                    <h2>Assign Trek Staff</h2>
+
+                    <p>
+                        Select an approved staff member for this trek.
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="assign-form-box">
+
+                    <div class="selected-trek-info">
+
+                        <div class="selected-trek-icon">
+
+                            <i class="bi bi-map"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>SELECTED TREK</p>
+
+                            <h4>
+                                {{ trek.trek_name }}
+                            </h4>
+
+                            <span>
+                                {{ trek.location }} ·
+                                {{ trek.difficulty }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <form method="POST">
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Select Trek Staff
+                            </label>
+
+                            <select name="staff_id" class="form-select staff-select" required>
+
+                                <option value="">
+                                    Choose approved staff
+                                </option>
+
+                                {% for staff in staff_members %}
+
+                                <option value="{{ staff.id }}" {% if trek.assigned_staff_id==staff.id %} selected {%
+                                    endif %}>
+
+                                    {{ staff.name }} - {{ staff.email }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <small class="form-help-text">
+                                Only approved trek staff are available here.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <a href="{{ url_for('manage_treks') }}" class="btn cancel-button">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn save-button">
+
+                                <i class="bi bi-person-check"></i>
+
+                                {% if trek.assigned_staff_id %}
+                                Update Staff
+                                {% else %}
+                                Assign Staff
+                                {% endif %}
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

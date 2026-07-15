@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}
+Browse Treks - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="trekker-layout">
+    <aside class="trekker-sidebar">
+        <h3 class="trekker-sidebar-title">
+            TREKKER PANEL
+        </h3>
+        <nav class="trekker-sidebar-nav">
+            <a href="{{ url_for('trekker_dashboard') }}"
+                class="{% if request.endpoint == 'trekker_dashboard' %}active{% endif %}">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('browse_treks') }}"
+                class="{% if request.endpoint in ['browse_treks', 'trekker_trek_details'] %}active{% endif %}">
+                <i class="bi bi-map"></i>
+                <span>Browse Treks</span>
+            </a>
+
+            <a href="{{ url_for('my_bookings') }}" class="{% if request.endpoint == 'my_bookings' %}active{% endif %}">
+                <i class="bi bi-journal-check"></i>
+                <span>My Bookings</span>
+            </a>
+            <a href="{{ url_for('trekking_history') }}"
+                class="{% if request.endpoint == 'trekking_history' %}active{% endif %}">
+                <i class="bi bi-clock-history"></i>
+                <span>Trekking History</span>
+            </a>
+            <a href="{{ url_for('trekker_profile') }}"
+                class="{% if request.endpoint == 'trekker_profile' %}active{% endif %}">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+
+        <div class="trekker-sidebar-logout">
+            <a href="{{ url_for('logout') }}"> <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="trekker-main">
+        <div class="browse-header">
+            <div>
+
+                <p class="browse-label">
+                    TREK EXPLORATION
+                </p>
+
+                <h1>
+                    Browse Treks
+                </h1>
+
+                <p>
+                    Find your next trekking adventure.
+                </p>
+
+            </div>
+
+
+            <div class="browse-header-icon">
+
+                <i class="bi bi-map"></i>
+
+            </div>
+
+        </div>
+
+        <form method="GET" action="{{ url_for('browse_treks') }}" class="trek-filter-bar">
+            <div class="filter-search">
+                <i class="bi bi-geo-alt"></i>
+
+                <input type="text" name="location" placeholder="Search by location..." value="{{ location }}">
+
+            </div>
+
+            <div class="filter-difficulty">
+                <i class="bi bi-bar-chart"></i>
+
+                <select name="difficulty">
+
+                    <option value="">
+                        All Difficulties
+                    </option>
+
+                    <option value="Easy" {% if difficulty=="Easy" %}selected{% endif %}>
+                        Easy
+                    </option>
+
+                    <option value="Moderate" {% if difficulty=="Moderate" %}selected{% endif %}>
+                        Moderate
+                    </option>
+
+                    <option value="Hard" {% if difficulty=="Hard" %}selected{% endif %}>
+                        Hard
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="filter-search-btn">
+                <i class="bi bi-search"></i>
+                Search
+            </button>
+
+            {% if difficulty or location %}
+
+            <a href="{{ url_for('browse_treks') }}" class="filter-clear-btn">
+                <i class="bi bi-x-lg"></i>
+            </a>
+
+            {% endif %}
+
+        </form>
+
+        <section class="browse-trek-section">
+            <div class="browse-section-header">
+                <div>
+                    <h2>
+                        Available Treks
+                    </h2>
+
+                    <p>
+                        Explore treks currently open for booking
+                    </p>
+
+                </div>
+
+                <span class="browse-record-count">
+                    {{ treks|length }}
+
+                    {% if treks|length == 1 %}
+                    Trek
+                    {% else %}
+                    Treks
+                    {% endif %}
+
+                </span>
+
+
+            </div>
+
+            <div class="table-responsive">
+                <table class="trek-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+
+                            <th>Trek</th>
+
+                            <th>Location</th>
+
+                            <th>Difficulty</th>
+
+                            <th>Duration</th>
+
+                            <th>Slots</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+                        {% for trek in treks %}
+                        <tr>
+                            <td>
+                                #{{ trek.id }}
+
+                            </td>
+
+                            <td>
+                                <div class="trek-name-cell">
+                                    <div class="trek-small-icon">
+
+                                        <i class="bi bi-map"></i>
+
+                                    </div>
+                                    <strong>{{ trek.trek_name }}</strong>
+                                </div>
+                            </td>
+
+                            <td>
+                                <i class="bi bi-geo-alt"></i>
+                                {{ trek.location }}
+
+                            </td>
+
+
+                            <td>
+                                <span class="difficulty-badge
+                                    {% if trek.difficulty == 'Easy' %}
+                                        difficulty-easy
+                                    {% elif trek.difficulty == 'Moderate' %}
+                                        difficulty-moderate
+                                    {% else %}
+                                        difficulty-hard
+                                    {% endif %}">
+                                    {{ trek.difficulty }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <i class="bi bi-calendar3"></i>
+                                {{ trek.duration }} Days
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ trek.available_slots }}
+                                </strong>
+                                available
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for('trekker_trek_details', trek_id=trek.id) }}"
+                                    class="explore-trek-btn">
+                                    View Trek
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7">
+                                <div class="browse-empty-state">
+                                    <div class="empty-map-icon">
+                                        <i class="bi bi-map"></i>
+                                    </div>
+
+                                    <h3>
+                                        No treks available
+                                    </h3>
+
+                                    <p>
+                                        There are currently no open treks matching your search.
+                                    </p>
+
+                                    {% if difficulty or location %}
+
+                                    <a href="{{ url_for('browse_treks') }}" class="reset-filter-btn">
+                                        Clear Filters
+                                    </a>
+
+                                    {% endif %}
+                                </div>
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

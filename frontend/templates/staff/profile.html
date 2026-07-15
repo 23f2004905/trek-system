@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}
+Staff Profile - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-lg-2 dashboard-sidebar">
+
+                <div class="sidebar-heading">
+                    <p>STAFF PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="{{ url_for('staff_dashboard') }}" class="sidebar-link">
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('staff_profile') }}" class="sidebar-link active">
+                        <i class="bi bi-person"></i>
+                        My Profile
+                    </a>
+
+                </div>
+
+                <div class="sidebar-bottom">
+                    <a href="{{ url_for('logout') }}" class="sidebar-link">
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-10 dashboard-content">
+                <a href="{{ url_for('staff_dashboard') }}" class="staff-back-link">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+
+
+                <div class="profile-page-heading">
+
+                    <p class="dashboard-label">
+                        STAFF PROFILE
+                    </p>
+
+                    <h2>My Profile</h2>
+
+                    <p>
+                        Manage your personal and emergency contact information.
+                    </p>
+
+                </div>
+
+
+                <div class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div class="profile-header-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div>
+                            <h3>Profile Information</h3>
+                            <p>Update your staff account details.</p>
+                        </div>
+
+                    </div>
+
+
+                    <form method="POST" action="{{ url_for('staff_profile') }}">
+
+                        <div class="row">
+
+                            <div class="col-lg-6 profile-field">
+
+                                <label>Full Name</label>
+
+                                <input type="text" name="name" value="{{ user.name }}" minlength="3" required>
+
+                            </div>
+
+
+                            <div class="col-lg-6 profile-field">
+
+                                <label>Email Address</label>
+
+                                <input type="email" value="{{ user.email }}" disabled>
+
+                                <small>
+                                    Email address cannot be changed.
+                                </small>
+
+                            </div>
+
+
+                            <div class="col-lg-6 profile-field">
+
+                                <label>Phone Number</label>
+
+                                <input type="text" name="phone" value="{{ user.phone or '' }}" maxlength="10"
+                                    minlength="10" pattern="[0-9]{10}" inputmode="numeric"
+                                    oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required>
+
+                            </div>
+
+
+                            <div class="col-lg-6 profile-field">
+
+                                <label>Experience in Years</label>
+
+                                <input type="number" name="experience" value="{{ profile.experience or 0 }}" min="0"
+                                    max="50" required>
+
+                            </div>
+
+
+                            <div class="col-lg-12 profile-field">
+
+                                <label>Emergency Contact</label>
+
+                                <input type="text" name="emergency_contact"
+                                    value="{{ profile.emergency_contact or '' }}" maxlength="10" minlength="10"
+                                    pattern="[0-9]{10}" inputmode="numeric"
+                                    oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+                                    placeholder="Enter emergency contact number" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-form-actions">
+
+                            <a href="{{ url_for('staff_dashboard') }}" class="profile-cancel-btn">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="profile-update-btn">
+                                <i class="bi bi-check-lg"></i>
+                                Update Profile
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

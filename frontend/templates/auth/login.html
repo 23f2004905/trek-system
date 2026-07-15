@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center">
+
+            <div class="col-lg-9">
+
+                <div class="auth-box">
+
+                    <div class="row g-0">
+
+                        <div class="col-md-5 auth-side">
+
+                            <div>
+
+                                <i class="bi bi-signpost-2-fill auth-side-icon"></i>
+
+                                <h2>
+                                    Welcome Back!
+                                </h2>
+
+                                <p>
+                                    Login to continue exploring treks
+                                    and manage your trekking activities.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-7 auth-form-side">
+
+                            <h3>
+                                Login
+                            </h3>
+
+                            <p class="auth-subtitle">
+                                Enter your account details below.
+                            </p>
+
+
+                            <form method="POST">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Email Address
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+
+                                        <input type="email" name="email" class="form-control"
+                                            placeholder="Enter your email" required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="mb-4">
+
+                                    <label class="form-label">
+                                        Password
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+                                            <i class="bi bi-lock"></i>
+                                        </span>
+
+                                        <input type="password" name="password" class="form-control"
+                                            placeholder="Enter your password" minlength="6" required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <button type="submit" class="btn auth-button w-100">
+                                    Login
+                                </button>
+
+                            </form>
+
+
+                            <p class="auth-bottom-text">
+
+                                Don't have an account?
+
+                                <a href="{{ url_for('register') }}">
+                                    Register here
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

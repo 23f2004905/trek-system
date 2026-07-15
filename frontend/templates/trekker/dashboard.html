@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+
+{% block title %}
+Trekker Dashboard - Trailscape
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-lg-2 dashboard-sidebar">
+
+                <div class="sidebar-heading">
+                    <p>TREKKER PANEL</p>
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="{{ url_for('trekker_dashboard') }}"
+                       class="sidebar-link active">
+
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+
+                    </a>
+
+                    <a href="{{ url_for('browse_treks') }}"
+                       class="sidebar-link">
+
+                        <i class="bi bi-map"></i>
+                        Browse Treks
+
+                    </a>
+
+                    <a href="{{ url_for('my_bookings') }}"
+                       class="sidebar-link">
+
+                        <i class="bi bi-journal-check"></i>
+                        My Bookings
+
+                    </a>
+
+                    <a href="{{ url_for('trekking_history') }}"
+                       class="sidebar-link">
+
+                        <i class="bi bi-clock-history"></i>
+                        Trekking History
+
+                    </a>
+
+                    <a href="{{ url_for('trekker_profile') }}"
+                       class="sidebar-link">
+
+                        <i class="bi bi-person"></i>
+                        My Profile
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-10 dashboard-content">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                    
+                    {% for message in messages %}
+                    
+                    <div class="alert alert-success alert-dismissible fade show">
+                    
+                        <i class="bi bi-check-circle me-2"></i>
+                    
+                        {{ message }}
+                    
+                        <button type="button" class="btn-close" data-bs-dismiss="alert">
+                        </button>
+                    
+                    </div>
+                    
+                    {% endfor %}
+                    
+                    {% endif %}
+                    
+                    {% endwith %}
+
+                <div class="dashboard-header">
+                    <div>
+                        <p class="dashboard-label">
+                            TREKKER DASHBOARD
+                        </p>
+                
+                        <h2>
+                            Welcome, {{ user.name }}
+                        </h2>
+                
+                        <p>
+                            Discover treks and manage your trekking adventures.
+                        </p>
+                
+                    </div>
+                    <a href="{{ url_for('browse_treks') }}" class="btn save-button">
+                        <i class="bi bi-map"></i>
+                        Browse Treks
+                    </a>
+                
+                </div>
+
+                <div class="row dashboard-stats-row">
+                    <div class="col-lg-4">
+                        <div class="dashboard-stat-card">
+                            <div class="stat-icon">
+                    
+                                <i class="bi bi-map"></i>
+                    
+                            </div>
+                    
+                            <div>
+                    
+                                <p>Available Treks</p>
+                    
+                                <h3>
+                                    {{ available_treks|length }}
+                                </h3>
+                    
+                            </div>
+                    
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="dashboard-stat-card">
+                            <div class="stat-icon">
+                    
+                                <i class="bi bi-journal-check"></i>
+                    
+                            </div>
+                    
+                            <div>
+                                <p>Active Bookings</p>
+                                <h3>
+                                    {% set active_count = namespace(total=0) %}
+                    
+                                    {% for booking in booked_treks %}
+                    
+                                    {% if booking.booking_status == "Booked" %}
+                    
+                                    {% set active_count.total = active_count.total + 1 %}
+                    
+                                    {% endif %}
+                    
+                                    {% endfor %}
+                    
+                                    {{ active_count.total }}
+                    
+                                </h3>
+                    
+                            </div>
+                    
+                        </div>
+                    
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="dashboard-stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+
+                            <div>
+                                <p>Completed Treks</p>
+                            
+                                <h3>
+                                    {% set completed_count = namespace(total=0) %}
+                            
+                                    {% for booking in booked_treks %}
+                            
+                                    {% if booking.booking_status == "Completed" %}
+                            
+                                    {% set completed_count.total =
+                                    completed_count.total + 1 %}
+                            
+                                    {% endif %}
+                            
+                                    {% endfor %}
+                            
+                                    {{ completed_count.total }}
+                            
+                                </h3>
+                            
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="staff-trek-section">
+                    <div class="section-header">
+                        <div>
+                            <h3>
+                                Available Treks
+                            </h3>
+                    
+                            <p>
+                                Explore currently open trekking adventures
+                            </p>
+                    
+                        </div>
+                        <a href="{{ url_for('browse_treks') }}" class="staff-back-link">
+                            View All Treks
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    
+                    </div>
+
+
+                    <div class="table-container">
+                        <div class="record-count">
+                            {{ available_treks|length }} Records
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table staff-trek-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+
+                                        <th>Trek</th>
+
+                                        <th>Location</th>
+
+                                        <th>Difficulty</th>
+
+                                        <th>Duration</th>
+
+                                        <th>Slots</th>
+
+                                        <th>Action</th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+                                    {% for trek in available_treks %}
+                                    <tr>
+                                        <td>
+                                            #{{ trek.id }}
+                                        </td>
+                                        <td>
+                                            <strong>
+                                                {{ trek.trek_name }}
+                                            </strong>
+                                        </td>
+                                        <td>
+                                            {{ trek.location }}
+                                        </td>
+                                        <td>
+                                            {% if trek.difficulty == "Easy" %}
+
+                                                <span class="trek-status status-open">
+                                                    Easy
+                                                </span>
+
+                                            {% elif trek.difficulty == "Moderate" %}
+
+                                                <span class="trek-status status-ongoing">
+                                                    Moderate
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="trek-status status-closed">
+                                                    {{ trek.difficulty }}
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+                                        
+                                        <td>
+                                            {{ trek.duration }} Days
+                                        </td>
+                                        <td>
+                                            {{ trek.available_slots }}
+                                        </td>
+                                        <td>
+                                            <a href="{{ url_for('trekker_trek_details', trek_id=trek.id) }}"
+                                                class="staff-action-btn view-btn"
+                                                title="View Trek">
+
+                                                    <i class="bi bi-eye"></i>
+
+                                                </a>
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    {% else %}
+
+                                    <tr>
+
+                                        <td colspan="7">
+
+                                            <div class="staff-empty-state">
+
+                                                <i class="bi bi-map"></i>
+
+                                                <h4>
+                                                    No treks available
+                                                </h4>
+
+                                                <p>
+                                                    There are currently no open treks available for booking.
+                                                </p>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
